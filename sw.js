@@ -1,0 +1,114 @@
+// AiEP Platform v165 Smart Split-Strategy Service Worker
+const SHELL_CACHE = "aiep-shell-v165";
+const STATIC_LIB_CACHE = "aiep-libs-v165";
+
+const SHELL_FILES = [
+  "./",
+  "./index.html",
+  "./host.html",
+  "./play.html",
+  "./manifest.json",
+  "./play-manifest.json",
+  "./aiep-host-180.png",
+  "./aiep-host-192.png",
+  "./aiep-host-512.png",
+  "./aiep-play-180.png",
+  "./aiep-play-192.png",
+  "./aiep-play-512.png"
+];
+
+const IMMUTABLE_CDN_HOSTS = new Set([
+  "www.gstatic.com",
+  "cdnjs.cloudflare.com",
+  "cdn.jsdelivr.net",
+  "storage.googleapis.com"
+]);
+
+const BYPASS_HOST_PATTERNS = [
+  "firestore.googleapis.com",
+  "identitytoolkit.googleapis.com",
+  "securetoken.googleapis.com",
+  "generativelanguage.googleapis.com",
+  "www.googleapis.com",
+  "oauth2.googleapis.com",
+  "accounts.google.com",
+  "drive.google.com",
+  "lh3.googleusercontent.com",
+  "youtube.com",
+  "ytimg.com",
+  "wikipedia.org",
+  "wikimedia.org",
+  "openverse.org"
+];
+
+self.addEventListener("install", event => {
+  self.skipWaiting();
+  event.waitUntil(
+    caches.open(SHELL_CACHE).then(cache =>
+      Promise.allSettled(SHELL_FILES.map(u => cache.add(new Request(u, { cache: "reload" }))))
+    )
+  );
+});
+
+self.addEventListener("activate", event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(
+      keys
+        .filter(k => k !== SHELL_CACHE && k !== STATIC_LIB_CACHE)
+        .map(k => caches.delete(k))
+    );
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener("fetch", event => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+  let url;
+  try { url = new URL(req.url); } catch { return; }
+  if (url.protocol !== "http:" && url.protocol !== "https:") return;
+
+  if (BYPASS_HOST_PATTERNS.some(h => url.hostname === h || url.hostname.endsWith("." + h))) {
+    return;
+  }
+
+  if (IMMUTABLE_CDN_HOSTS.has(url.hostname)) {
+    event.respondWith((async () => {
+      const cache = await caches.open(STATIC_LIB_CACHE);
+      const cached = await cache.match(req);
+      const networkFetch = fetch(req).then(res => {
+        if (res && (res.ok || res.type === "opaque")) {
+          cache.put(req, res.clone()).catch(() => {});
+        }
+        return res;
+      }).catch(() => null);
+      if (cached) return cached;
+      const fresh = await networkFetch;
+      return fresh || Response.error();
+    })());
+    return;
+  }
+
+  if (url.origin === self.location.origin) {
+    event.respondWith((async () => {
+      const cache = await caches.open(SHELL_CACHE);
+      const cleanUrl = url.origin + url.pathname;
+      try {
+        const netRes = await fetch(req, { cache: "no-cache" });
+        if (netRes && netRes.ok) {
+          cache.put(cleanUrl, netRes.clone()).catch(() => {});
+        }
+        return netRes;
+      } catch {
+        const exact = await cache.match(req) || await cache.match(cleanUrl);
+        if (exact) return exact;
+        if (req.mode === "navigate") {
+          const fallback = await cache.match("./play.html") || await cache.match("./index.html");
+          if (fallback) return fallback;
+        }
+        return Response.error();
+      }
+    })());
+  }
+});
