@@ -9,16 +9,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="AiEP平台">
-<link rel="manifest" href="./manifest.json?v=166">
+<link rel="manifest" href="./manifest.json?v=167">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20512%20512%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27aiepG%27%20x1%3D%270%25%27%20y1%3D%270%25%27%20x2%3D%27100%25%27%20y2%3D%27100%25%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23049b91%27%2F%3E%3Cstop%20offset%3D%2750%25%27%20stop-color%3D%27%231193b8%27%2F%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23208ae5%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%2716%27%20y%3D%2716%27%20width%3D%27480%27%20height%3D%27480%27%20rx%3D%27118%27%20fill%3D%27url%28%23aiepG%29%27%2F%3E%3Crect%20x%3D%2745%27%20y%3D%2745%27%20width%3D%27422%27%20height%3D%27422%27%20rx%3D%2794%27%20fill%3D%27%23ffffff%27%2F%3E%3Crect%20x%3D%2772%27%20y%3D%2772%27%20width%3D%27368%27%20height%3D%27368%27%20rx%3D%2774%27%20fill%3D%27url%28%23aiepG%29%27%2F%3E%3Cpath%20fill%3D%27%23ffffff%27%20fill-rule%3D%27evenodd%27%20d%3D%27M98%20316%20L138%20196%20H168%20L208%20316%20H181%20L173%20289%20H133%20L125%20316%20Z%20M140%20268%20H166%20L153%20224%20Z%27%2F%3E%3Crect%20x%3D%27222%27%20y%3D%27228%27%20width%3D%2722%27%20height%3D%2788%27%20rx%3D%273%27%20fill%3D%27%23ffffff%27%2F%3E%3Cpath%20fill%3D%27%23ffffff%27%20d%3D%27M266%20196%20H338%20V218%20H290%20V245%20H331%20V266%20H290%20V294%20H340%20V316%20H266%20Z%27%2F%3E%3Cpath%20fill%3D%27%23ffffff%27%20fill-rule%3D%27evenodd%27%20d%3D%27M356%20196%20H394%20A39%2039%200%200%201%20394%20274%20H380%20V316%20H356%20Z%20M380%20218%20V252%20H393%20A17%2017%200%200%200%20393%20218%20Z%27%2F%3E%3Ccircle%20cx%3D%27233%27%20cy%3D%27198%27%20r%3D%2721%27%20fill%3D%27%23ff1a24%27%2F%3E%3C%2Fsvg%3E">
-<link rel="icon" type="image/png" sizes="192x192" href="./aiep-host-192.png?v=166">
-<link rel="apple-touch-icon" sizes="180x180" href="./aiep-host-180.png?v=166">
-<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="icon" type="image/png" sizes="192x192" href="./aiep-host-192.png?v=167">
+<link rel="apple-touch-icon" sizes="180x180" href="./aiep-host-180.png?v=167">
 <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
@@ -281,7 +276,7 @@ input,select,textarea{border:1.5px solid #94a3b8}
 <div class="sub" style="font-size:13px;font-weight:800;opacity:.94">IEP 起點與學期目標評量・圖文單元講義・即時大螢幕互動</div>
 </div>
 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-<button id="headerBackendSwitchBtn" type="button" class="btnLight" style="padding:7px 12px;font-size:12.5px;font-weight:900;background:rgba(255,255,255,.16);color:#fff;border:1.5px solid rgba(255,255,255,.55)" title="切換或設定資料庫連線（Windows 校內自建伺服器 ⇄ Firebase 雲端資料庫）">🌐 資料源</button>
+<button id="headerBackendSwitchBtn" type="button" class="btnLight" style="padding:7px 12px;font-size:12.5px;font-weight:900;background:rgba(255,255,255,.16);color:#fff;border:1.5px solid rgba(255,255,255,.55)" title="設定或更換 Windows 校內自建資料庫伺服器網址">🏫 伺服器設定</button>
 <button id="pwaInstallAppBtn" type="button" class="btnLight hidden" style="padding:7px 12px;font-size:12.5px;font-weight:900" title="將 AiEP 平台安裝至桌面或平板主畫面以全螢幕執行">📲 安裝桌面 App</button>
 <div id="userBar" class="hidden" style="display:flex;align-items:center;gap:10px">
 <span id="teacherEmail" style="font-size:13px;opacity:.9"></span>
@@ -294,48 +289,38 @@ input,select,textarea{border:1.5px solid #94a3b8}
 <main>
 <section id="backendConfigModal" class="card hidden" style="max-width:560px;margin:18px auto 0;border:2px solid #0ea5e9;background:#f0f9ff">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
-<strong style="font-size:16px;color:#0369a1">🌐 切換平台資料庫連線模式（GitHub 雙模前端）</strong>
+<strong style="font-size:16px;color:#0369a1">🏫 校內自建資料庫伺服器連線設定</strong>
 <button id="closeBackendConfigModalBtn" type="button" class="btnLight" style="padding:4px 10px;font-size:12px">✕ 關閉</button>
 </div>
-<div style="font-size:12.5px;color:#334155;font-weight:700;margin-bottom:10px;line-height:1.5">可隨時切換「<b>🏫 Windows 校內自建伺服器</b>（資料留存校內硬碟、無 1MB 單檔限制）」或「<b>☁️ Firebase 雲端資料庫</b>」；兩邊題庫可透過「☁️ 匯出／📥 匯入全部雲端題庫」互相搬移。</div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-<button id="modalUseFirebaseBtn" type="button" class="btnLight" style="flex:1;padding:9px 12px;font-weight:900">☁️ 使用 Firebase 雲端</button>
-<button id="modalUseLocalBtn" type="button" class="btnLight" style="flex:1;padding:9px 12px;font-weight:900">🏫 使用校內自建伺服器</button>
-</div>
+<div style="font-size:12.5px;color:#334155;font-weight:700;margin-bottom:10px;line-height:1.5">本平台採「<b>GitHub Pages 前端 ＋ Windows 校內自建資料庫</b>」架構（完全不使用外部雲端資料庫，資料留存校內 `aiep.db`，單份題庫上限 25MB）。若校內電腦重啟後加密通道網址變更，請於下方貼上新網址套用：</div>
 <div id="modalLocalUrlBox" style="display:grid;gap:8px">
-<label for="modalLocalSrvUrlInput" style="font-size:12.5px;font-weight:900;color:#0f172a">校內伺服器加密網址（Cloudflare Tunnel `https://...` 或本機 `http://localhost:8787`）：</label>
+<label for="modalLocalSrvUrlInput" style="font-size:12.5px;font-weight:900;color:#0f172a">校內伺服器加密網址（Cloudflare Tunnel `https://...` 或本機測試 `http://localhost:8787`）：</label>
 <div style="display:flex;gap:6px;flex-wrap:wrap">
 <input id="modalLocalSrvUrlInput" type="url" placeholder="https://xxxx-xxxx.trycloudflare.com" style="flex:1;min-width:220px;margin:0">
-<button id="modalApplyLocalSrvBtn" type="button" class="btnPrimary" style="padding:9px 14px;white-space:nowrap">🔌 測試並切換至校內伺服器</button>
+<button id="modalApplyLocalSrvBtn" type="button" class="btnPrimary" style="padding:9px 14px;white-space:nowrap">🔌 測試並套用連線</button>
 </div>
 <div id="modalBackendStatus" class="status hidden" style="margin:0;font-size:12.5px"></div>
 </div>
 </section>
 
 <section id="authCard" class="card" style="max-width:510px;margin:26px auto">
-<h2 style="margin-top:0;margin-bottom:10px;color:var(--purple)">教師登入</h2>
-<div style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px;padding:10px 12px;margin-bottom:12px">
-<div style="font-size:12px;font-weight:900;color:#475569;margin-bottom:7px">🌐 選擇資料庫連線位置：</div>
-<div style="display:flex;gap:7px;flex-wrap:wrap">
-<button id="authPickFirebaseBtn" type="button" class="btnLight" style="flex:1;padding:8px 10px;font-size:12.5px;font-weight:900">☁️ Firebase 雲端</button>
-<button id="authPickLocalBtn" type="button" class="btnLight" style="flex:1;padding:8px 10px;font-size:12.5px;font-weight:900">🏫 校內自建伺服器</button>
-</div>
-<div id="authLocalConfigWrap" class="hidden" style="margin-top:9px;padding-top:9px;border-top:1px dashed #cbd5e1;display:grid;gap:7px">
+<h2 style="margin-top:0;margin-bottom:10px;color:var(--purple)">🏫 校內教師登入</h2>
+<div style="background:#f0f9ff;border:1.5px solid #bae6fd;border-radius:12px;padding:10px 12px;margin-bottom:12px;display:grid;gap:7px">
+<div style="font-size:12px;font-weight:900;color:#0369a1">🔗 Windows 校內資料庫伺服器加密網址：</div>
 <div style="display:flex;gap:6px;flex-wrap:wrap">
-<input id="authLocalSrvUrlInput" type="url" placeholder="貼上 https://xxxx.trycloudflare.com 或 http://localhost:8787" style="flex:1;min-width:200px;margin:0;font-size:13px;padding:8px 10px">
+<input id="authLocalSrvUrlInput" type="url" placeholder="貼上 https://xxxx.trycloudflare.com 或 http://localhost:8787" style="flex:1;min-width:200px;margin:0;font-size:13px;padding:8px 10px;background:#fff">
 <button id="authTestApplySrvBtn" type="button" class="btnBlue" style="padding:8px 12px;font-size:12.5px;white-space:nowrap">🔌 測試並套用</button>
 </div>
-<div id="authLocalSrvHealth" style="font-size:12px;font-weight:800;color:#0369a1">正在檢測校內伺服器狀態…</div>
-</div>
+<div id="authLocalSrvHealth" style="font-size:12px;font-weight:800;color:#0369a1">請貼上校內伺服器網址並點擊「🔌 測試並套用」。</div>
 </div>
 <div style="display:grid;gap:10px">
 <input id="emailInput" type="email" placeholder="教師 Email">
 <input id="passwordInput" type="password" placeholder="密碼（至少 6 碼）">
 <input id="authLocalInviteInput" type="text" class="hidden" placeholder="校內教師註冊通行碼（由管理員設定）">
-<button id="loginBtn" class="btnPrimary" style="width:100%;padding:13px">登入題庫系統</button>
+<button id="loginBtn" class="btnPrimary" style="width:100%;padding:13px">登入校內題庫系統</button>
 <button id="registerLocalTeacherBtn" type="button" class="btnGreen hidden" style="width:100%;padding:11px;font-size:14px">✨ 首次使用：註冊校內教師帳號</button>
 </div>
-<div id="authStatus" class="status">請使用教師帳號登入。</div>
+<div id="authStatus" class="status">請使用校內自建伺服器之教師帳號登入。</div>
 </section>
 <div id="appArea" class="workspace hidden">
 <nav id="topQuickNavBar" class="topQuickNavBar" aria-label="平台功能快速導覽列">
@@ -545,8 +530,8 @@ input,select,textarea{border:1.5px solid #94a3b8}
 <details class="miniAdminMenu">
 <summary>⚙️ 台帳備份／管理</summary>
 <div class="miniAdminMenuPop">
-<button id="menuExportCloudQuizzesBtn" class="btnLight" type="button" style="padding:5px 10px;font-size:12px;border-color:#93c5fd;background:#eff6ff;color:#1e3a8a;font-weight:900" title="一鍵匯出全部雲端評量題庫與單元講義 (.json)，方便跨 Firebase／跨 GitHub 搬家備份">☁️ 匯出全部雲端題庫／講義</button>
-<button id="menuImportCloudQuizzesBtn" class="btnLight" type="button" style="padding:5px 10px;font-size:12px;border-color:#6ee7b7;background:#ecfdf5;color:#065f46;font-weight:900" title="匯入雲端題庫與單元講義搬家包 (.json) 至目前登入的 Firebase">📥 匯入雲端題庫／講義</button>
+<button id="menuExportCloudQuizzesBtn" class="btnLight" type="button" style="padding:5px 10px;font-size:12px;border-color:#93c5fd;background:#eff6ff;color:#1e3a8a;font-weight:900" title="一鍵匯出全部雲端評量題庫與單元講義 (.json)，方便跨主機搬家與離線備份">☁️ 匯出全部雲端題庫／講義</button>
+<button id="menuImportCloudQuizzesBtn" class="btnLight" type="button" style="padding:5px 10px;font-size:12px;border-color:#6ee7b7;background:#ecfdf5;color:#065f46;font-weight:900" title="匯入雲端題庫與單元講義搬家包 (.json) 至目前登入的校內伺服器">📥 匯入雲端題庫／講義</button>
 <button id="exportIepLedgerJsonBtn" class="btnLight" type="button" style="padding:5px 10px;font-size:12px" title="一鍵匯出本機 IEP 累計評量台帳、學生照片、座號名單與個別作答設定">📦 備份本機完整資料</button>
 <button id="importIepLedgerJsonBtn" class="btnLight" type="button" style="padding:5px 10px;font-size:12px" title="匯入本機完整資料包或舊版 IEP 台帳備份檔">📂 匯入本機備份包</button>
 <input id="importIepLedgerFileInput" type="file" class="hidden" accept=".json,application/json">
@@ -725,8 +710,8 @@ input,select,textarea{border:1.5px solid #94a3b8}
 <h2 class="sectionTitleUnified" style="margin-bottom:6px">📚 我的雲端題庫</h2>
 <div style="font-size:12.5px;color:var(--muted);margin-bottom:8px">點選<b>科目名稱</b>展開單元列表 ➔ 點選<b>單元名稱</b>展開起點評量與學期目標。</div>
 <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
-<button id="exportAllCloudQuizzesBtn" type="button" class="btnLight" style="flex:1;min-width:138px;padding:6px 10px;font-size:12px;font-weight:900;border:1.5px solid #93c5fd;background:#eff6ff;color:#1e3a8a" title="一鍵下載本帳號全部雲端評量題庫與單元講義 (.json)，方便轉移至新的 Firebase 與 GitHub 或離線備份">☁️ 匯出全部雲端題庫／講義</button>
-<button id="importAllCloudQuizzesBtn" type="button" class="btnLight" style="flex:1;min-width:138px;padding:6px 10px;font-size:12px;font-weight:900;border:1.5px solid #6ee7b7;background:#ecfdf5;color:#065f46" title="將匯出的雲端題庫與單元講義 (.json) 一鍵整批搬入目前登入的 Firebase 專案">📥 匯入雲端題庫／講義</button>
+<button id="exportAllCloudQuizzesBtn" type="button" class="btnLight" style="flex:1;min-width:138px;padding:6px 10px;font-size:12px;font-weight:900;border:1.5px solid #93c5fd;background:#eff6ff;color:#1e3a8a" title="一鍵下載本帳號全部雲端評量題庫與單元講義 (.json)，方便跨主機轉移或完整離線備份">☁️ 匯出全部雲端題庫／講義</button>
+<button id="importAllCloudQuizzesBtn" type="button" class="btnLight" style="flex:1;min-width:138px;padding:6px 10px;font-size:12px;font-weight:900;border:1.5px solid #6ee7b7;background:#ecfdf5;color:#065f46" title="將匯出的雲端題庫與單元講義 (.json) 一鍵整批搬入目前登入的校內資料庫">📥 匯入雲端題庫／講義</button>
 <input id="importAllCloudQuizzesFileInput" type="file" class="hidden" accept=".json,application/json">
 </div>
 <div id="cloudMigrationStatus" class="status hidden" role="status" style="margin-bottom:8px;font-size:12px"></div>
@@ -817,7 +802,6 @@ input,select,textarea{border:1.5px solid #94a3b8}
 <p id="handwritingHint" class="status hidden"></p>
 <div id="photoCaptureHint" class="status hidden" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
 <span>📸 請在題目放入「<b>基準照片</b>」；學生實拍照片會即時傳至主持大螢幕比對，結束課堂時自動清除。</span>
-<button id="copyFirestoreRulesBtn" class="btnLight" type="button" style="padding:5px 11px;font-size:12px;white-space:nowrap">📋 複製 Firestore 規則</button>
 </div>
 <div id="actionEvalHint" class="status hidden" style="background:#f0fdfa;border:1.5px solid #5eead4;color:#0f766e">
 🏃 請在題目放入「<b>教師示範影片</b>」；主持時免學生手機連線，可依座號匯入學生動作影片進行 AI 評量並寫入 IEP。
@@ -1133,7 +1117,7 @@ input,select,textarea{border:1.5px solid #94a3b8}
 <div id="pptxImgSyncListBox" style="display:grid;gap:10px"></div>
 </div>
 <div class="iepPreviewFooter">
-<span style="font-size:12px;font-weight:800;color:var(--muted)">💡 若已連結 Google 雲端硬碟，題庫配圖將自動上傳高清原圖；未連結則自動壓縮內嵌，相容既有 Firestore 安全規則。</span>
+<span style="font-size:12px;font-weight:800;color:var(--muted)">💡 若已連結 Google 雲端硬碟，題庫配圖將自動上傳高清原圖；未連結則自動壓縮並直接存入校內資料庫。</span>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
 <button id="pptxImgSyncApplyBtn" class="btnGreen" type="button" style="padding:8px 18px;font-size:13.5px" disabled>✅ 確認回填新圖片至講義與評量題庫</button>
 <button id="pptxImgSyncCloseBottomBtn" class="btnLight" type="button">取消關閉</button>
@@ -1369,17 +1353,11 @@ input,select,textarea{border:1.5px solid #94a3b8}
   } catch (e) {}
 })();
 
-const firebaseConfig = {
-apiKey: "AIzaSyB42jwW5T_szUqIlvjw2_mGK2QKtDjyISk",
-authDomain: "project-8175340549098107213.firebaseapp.com",
-projectId: "project-8175340549098107213",
-storageBucket: "project-8175340549098107213.firebasestorage.app",
-messagingSenderId: "750702770422",
-appId: "1:750702770422:web:99d24412a55a69033ed4d7",
-measurementId: "G-NX1J2B4V1S"
-};
 
-// ================= AiEP v166 Dual-Mode Backend Adapter (Windows Local SQLite+WS <-> Firebase Cloud) =================
+// ================= AiEP v167 Pure School-Server Backend (GitHub Pages Frontend + Windows SQLite/WebSocket DB, Zero Firebase) =================
+// ★ 若您已為校內伺服器綁定永久固定網域（例如 "https://aiep-db.您的網域.com"），可將網址填入下方雙引號中，全校師生開啟 GitHub Pages 即可免填網址自動連線！
+const DEFAULT_SCHOOL_SERVER_URL = "";
+
 class AiepServerTimestampToken {
   toJSON() { return { __aiepTs: "server" }; }
 }
@@ -1406,7 +1384,7 @@ function hydrateAiepLocalData(val) {
 }
 function normalizeAiepServerUrl(raw) {
   let s = String(raw || "").trim();
-  if (!s || /^(?:firebase|cloud)$/i.test(s)) return "";
+  if (!s) return "";
   if (!/^https?:\/\//i.test(s)) {
     const isLan = /^(?:localhost|127\.0\.0\.1|10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)/i.test(s);
     s = (isLan ? "http://" : "https://") + s;
@@ -1420,82 +1398,44 @@ function normalizeAiepServerUrl(raw) {
     return "";
   }
 }
+
 const AIEP_BACKEND = (() => {
   const role = "editor";
-  const MODE_KEY = "aiepBackendModeV1";
   const URL_KEY = "aiepLocalServerUrlV1";
   const PLAY_SESS_KEY = "aiepPlayActiveSrvV1";
-  let mode = "firebase";
+  const isHostedOnGithubPages = /\.github\.io$/i.test(location.hostname || "");
+  const isHttpOrigin = location.protocol === "http:" || location.protocol === "https:";
   let serverUrl = "";
-  const isDirectNodePort = location.port === "8787";
+
   try {
     const params = new URLSearchParams(location.search);
-    const hasSrv = params.has("srv");
-    const rawSrv = params.get("srv") || "";
-    if (hasSrv) {
-      if (!rawSrv || /^(?:firebase|cloud)$/i.test(rawSrv)) {
-        mode = "firebase";
-        if (role === "play") {
-          try { sessionStorage.removeItem(PLAY_SESS_KEY); } catch {}
-        } else {
-          try { localStorage.setItem(MODE_KEY, "firebase"); } catch {}
-        }
-      } else {
-        const clean = normalizeAiepServerUrl(rawSrv);
-        if (clean) {
-          mode = "local";
-          serverUrl = clean;
-          if (role === "play") {
-            try { sessionStorage.setItem(PLAY_SESS_KEY, clean); } catch {}
-          } else {
-            try {
-              localStorage.setItem(URL_KEY, clean);
-              localStorage.setItem(MODE_KEY, "local");
-            } catch {}
-          }
-        }
-      }
-    } else if (role === "play") {
-      let sessUrl = "";
-      try { sessUrl = normalizeAiepServerUrl(sessionStorage.getItem(PLAY_SESS_KEY) || ""); } catch {}
-      let lsMode = "", lsUrl = "";
-      try {
-        lsMode = localStorage.getItem(MODE_KEY) || "";
-        lsUrl = normalizeAiepServerUrl(localStorage.getItem(URL_KEY) || "");
-      } catch {}
-      if (params.get("pin") && lsMode !== "local") {
-        sessUrl = "";
-        try { sessionStorage.removeItem(PLAY_SESS_KEY); } catch {}
-      }
-      if (sessUrl) {
-        mode = "local";
-        serverUrl = sessUrl;
-      } else if (lsMode === "local" && lsUrl) {
-        mode = "local";
-        serverUrl = lsUrl;
-      } else if (isDirectNodePort) {
-        mode = "local";
-        serverUrl = location.origin;
+    const paramSrv = normalizeAiepServerUrl(params.get("srv") || "");
+    if (paramSrv) {
+      serverUrl = paramSrv;
+      try { localStorage.setItem(URL_KEY, paramSrv); } catch {}
+      if (role === "play") {
+        try { sessionStorage.setItem(PLAY_SESS_KEY, paramSrv); } catch {}
       }
     } else {
-      let savedMode = "", savedUrl = "";
-      try {
-        savedMode = localStorage.getItem(MODE_KEY) || "";
-        savedUrl = normalizeAiepServerUrl(localStorage.getItem(URL_KEY) || "");
-      } catch {}
-      if (!savedUrl && isDirectNodePort) savedUrl = location.origin;
-      serverUrl = savedUrl;
-      if ((savedMode === "local" || (!savedMode && isDirectNodePort)) && serverUrl) {
-        mode = "local";
+      let sessUrl = "";
+      if (role === "play") {
+        try { sessUrl = normalizeAiepServerUrl(sessionStorage.getItem(PLAY_SESS_KEY) || ""); } catch {}
       }
+      let lsUrl = "";
+      try { lsUrl = normalizeAiepServerUrl(localStorage.getItem(URL_KEY) || ""); } catch {}
+      const defUrl = normalizeAiepServerUrl(DEFAULT_SCHOOL_SERVER_URL);
+      const sameOriginFallback = (!isHostedOnGithubPages && isHttpOrigin) ? normalizeAiepServerUrl(location.origin) : "";
+      serverUrl = sessUrl || lsUrl || defUrl || sameOriginFallback || "";
     }
   } catch {}
 
   async function probeHealth(testUrl) {
-    const target = normalizeAiepServerUrl(testUrl || serverUrl);
-    if (!target) throw new Error("請先輸入校內伺服器網址（如 https://xxxx.trycloudflare.com 或 http://localhost:8787）。");
+    const target = normalizeAiepServerUrl(testUrl ?? serverUrl);
+    if (!target) {
+      throw new Error("請先輸入校內伺服器加密網址（如 https://xxxx.trycloudflare.com 或本機 http://localhost:8787）。");
+    }
     if (location.protocol === "https:" && /^http:\/\//i.test(target) && !/^http:\/\/(?:localhost|127\.0\.0\.1)(?::|$)/i.test(target)) {
-      throw new Error("GitHub Pages 為 HTTPS 安全網頁，校內伺服器請使用 Cloudflare Tunnel 的 https:// 加密網址（本機測試可用 http://localhost:8787）。");
+      throw new Error("GitHub Pages 為 HTTPS 安全加密網頁，校內伺服器請填入 Cloudflare Tunnel 產生的 https:// 網址（本機電腦測試可用 http://localhost:8787）。");
     }
     const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
     const timer = ctrl ? setTimeout(() => ctrl.abort(), 6500) : null;
@@ -1508,33 +1448,26 @@ const AIEP_BACKEND = (() => {
       if (!res.ok) throw new Error("HTTP " + res.status);
       const data = await res.json();
       if (!data?.ok || data.service !== "aiep-local-server") {
-        throw new Error("此網址回應非 AiEP 校內伺服器");
+        throw new Error("此網址回應並非 AiEP 校內資料庫伺服器");
       }
       return { ...data, cleanUrl: target };
+    } catch (err) {
+      if (err?.name === "AbortError") throw new Error("連線逾時（請確認校內電腦已執行 start-aiep.bat 且通道視窗未關閉）");
+      throw err;
     } finally {
       if (timer) clearTimeout(timer);
     }
   }
 
-  function switchBackendAndReload(nextMode, nextUrl = "") {
-    const clean = normalizeAiepServerUrl(nextUrl || serverUrl);
-    if (nextMode === "local" && !clean) {
-      throw new Error("請先填入有效的校內伺服器網址。");
-    }
+  function applyServerUrlAndReload(nextUrl) {
+    const clean = normalizeAiepServerUrl(nextUrl);
+    if (!clean) throw new Error("請先填入有效的校內伺服器網址。");
+    try { localStorage.setItem(URL_KEY, clean); } catch {}
     const u = new URL(location.href);
     if (role === "play") {
-      if (nextMode === "local") {
-        try { sessionStorage.setItem(PLAY_SESS_KEY, clean); } catch {}
-        u.searchParams.set("srv", clean);
-      } else {
-        try { sessionStorage.removeItem(PLAY_SESS_KEY); } catch {}
-        u.searchParams.delete("srv");
-      }
+      try { sessionStorage.setItem(PLAY_SESS_KEY, clean); } catch {}
+      u.searchParams.set("srv", clean);
     } else {
-      try {
-        if (clean) localStorage.setItem(URL_KEY, clean);
-        localStorage.setItem(MODE_KEY, nextMode === "local" ? "local" : "firebase");
-      } catch {}
       u.searchParams.delete("srv");
     }
     location.replace(u.href);
@@ -1543,8 +1476,7 @@ const AIEP_BACKEND = (() => {
   function decorateUrl(rawHref) {
     try {
       const u = new URL(rawHref, location.href);
-      if (mode === "local" && serverUrl) u.searchParams.set("srv", serverUrl);
-      else u.searchParams.delete("srv");
+      if (serverUrl) u.searchParams.set("srv", serverUrl);
       return u.href;
     } catch {
       return rawHref;
@@ -1553,23 +1485,25 @@ const AIEP_BACKEND = (() => {
 
   return {
     role,
-    mode,
-    isLocal: mode === "local" && Boolean(serverUrl),
+    mode: "local",
+    isLocal: true,
+    hasServerUrl: Boolean(serverUrl),
     serverUrl,
     getStoredServerUrl: () => {
-      try { return normalizeAiepServerUrl(localStorage.getItem(URL_KEY) || serverUrl || "http://localhost:8787"); }
-      catch { return serverUrl || "http://localhost:8787"; }
+      try { return normalizeAiepServerUrl(localStorage.getItem(URL_KEY) || serverUrl || DEFAULT_SCHOOL_SERVER_URL || ""); }
+      catch { return serverUrl || ""; }
     },
     normalizeUrl: normalizeAiepServerUrl,
     probeHealth,
-    switchBackendAndReload,
+    applyServerUrlAndReload,
+    switchBackendAndReload: (_mode, nextUrl) => applyServerUrlAndReload(nextUrl),
     decorateUrl,
     registerTeacher: null
   };
 })();
 
 function createAiepLocalBackend(baseUrl, role) {
-  const SESS_KEY = (role === "play" ? "aiepLocalAnonSessV1:" : "aiepLocalTeacherSessV1:") + baseUrl;
+  const SESS_KEY = (role === "play" ? "aiepLocalAnonSessV1:" : "aiepLocalTeacherSessV1:") + (baseUrl || "__UNSET__");
   const store = role === "play"
     ? {
         get: () => { try { return sessionStorage.getItem(SESS_KEY) || localStorage.getItem(SESS_KEY); } catch { return null; } },
@@ -1587,13 +1521,15 @@ function createAiepLocalBackend(baseUrl, role) {
   let authReady = false;
   const authListeners = new Set();
 
-  try {
-    const saved = JSON.parse(store.get() || "null");
-    if (saved?.token && saved?.user?.uid && (!saved.user.exp || Date.now() < saved.user.exp - 60000)) {
-      token = saved.token;
-      currentUser = saved.user;
-    }
-  } catch {}
+  if (baseUrl) {
+    try {
+      const saved = JSON.parse(store.get() || "null");
+      if (saved?.token && saved?.user?.uid && (!saved.user.exp || Date.now() < saved.user.exp - 60000)) {
+        token = saved.token;
+        currentUser = saved.user;
+      }
+    } catch {}
+  }
 
   function notifyAuth() {
     for (const cb of [...authListeners]) {
@@ -1604,25 +1540,43 @@ function createAiepLocalBackend(baseUrl, role) {
   function saveSession(nextUser, nextToken) {
     currentUser = nextUser || null;
     token = nextToken || "";
-    if (currentUser && token) store.set(JSON.stringify({ user: currentUser, token }));
+    if (baseUrl && currentUser && token) store.set(JSON.stringify({ user: currentUser, token }));
     else store.del();
     syncWsAuth();
     notifyAuth();
   }
 
   async function apiFetch(apiPath, bodyObj = null, method = "POST") {
+    if (!baseUrl) {
+      const msg = role === "play"
+        ? "尚未設定校內伺服器連線！請點上方「📷 掃碼」掃描老師大螢幕的課堂 QR Code 自動連線。"
+        : "請先在上方填入「🏫 校內伺服器加密網址」（如 https://xxxx.trycloudflare.com）並點「🔌 測試並套用」。";
+      const e = new Error(msg);
+      e.code = "unavailable";
+      throw e;
+    }
     const headers = { "Content-Type": "application/json" };
     if (token) headers["Authorization"] = "Bearer " + token;
-    const res = await fetch(baseUrl + apiPath, {
-      method,
-      headers,
-      cache: "no-store",
-      ...(bodyObj !== null && method !== "GET" ? { body: JSON.stringify(bodyObj) } : {})
-    });
+    let res;
+    try {
+      res = await fetch(baseUrl + apiPath, {
+        method,
+        headers,
+        cache: "no-store",
+        ...(bodyObj !== null && method !== "GET" ? { body: JSON.stringify(bodyObj) } : {})
+      });
+    } catch (netErr) {
+      const friendly = role === "play"
+        ? "無法連上校內伺服器（請確認已掃描最新課堂 QR Code，或校內伺服器仍在執行中）。"
+        : ("無法連上校內伺服器（" + baseUrl + "）。若校內電腦曾重新啟動，請點「🏫 伺服器設定」更新最新的加密通道網址。");
+      const e = new Error(friendly);
+      e.code = "unavailable";
+      throw e;
+    }
     let data = null;
     try { data = await res.json(); } catch {}
     if (!res.ok || !data?.ok) {
-      const err = new Error(data?.error || ("校內伺服器連線錯誤 (" + res.status + ")"));
+      const err = new Error(data?.error || ("校內伺服器回應錯誤 (" + res.status + ")"));
       err.code = data?.code || (res.status === 403 ? "permission-denied" : res.status === 404 ? "not-found" : res.status === 409 ? "aborted" : "unavailable");
       err.status = res.status;
       err.conflict = Boolean(data?.conflict);
@@ -1631,7 +1585,6 @@ function createAiepLocalBackend(baseUrl, role) {
     return data;
   }
 
-  // WebSocket Realtime Push + Visibility Wake-up + HTTP Fallback Poll
   let ws = null;
   let wsOpen = false;
   let wsReconnectTimer = null;
@@ -1647,14 +1600,12 @@ function createAiepLocalBackend(baseUrl, role) {
 
   function registerSubOverWs(sub) {
     if (!wsOpen || !token) return;
-    if (sub.type === "doc") {
-      sendWs({ type: "sub_doc", subId: sub.subId, path: sub.path });
-    } else {
-      sendWs({ type: "sub_col", subId: sub.subId, path: sub.path, wheres: sub.wheres });
-    }
+    if (sub.type === "doc") sendWs({ type: "sub_doc", subId: sub.subId, path: sub.path });
+    else sendWs({ type: "sub_col", subId: sub.subId, path: sub.path, wheres: sub.wheres });
   }
 
   function syncWsAuth() {
+    if (!baseUrl) return;
     if (ws && wsOpen) {
       sendWs({ type: "auth", token });
       if (token) {
@@ -1666,7 +1617,7 @@ function createAiepLocalBackend(baseUrl, role) {
   }
 
   function scheduleWsReconnect(delayMs = 1500) {
-    if (wsReconnectTimer) return;
+    if (!baseUrl || wsReconnectTimer) return;
     wsReconnectTimer = setTimeout(() => {
       wsReconnectTimer = null;
       if (subs.size > 0 || token) ensureWsConnected();
@@ -1674,6 +1625,7 @@ function createAiepLocalBackend(baseUrl, role) {
   }
 
   function ensureWsConnected() {
+    if (!baseUrl) return;
     if (ws && (ws.readyState === 0 || ws.readyState === 1)) return;
     const wsBase = baseUrl.replace(/^http/i, "ws");
     try {
@@ -1718,7 +1670,7 @@ function createAiepLocalBackend(baseUrl, role) {
   }
 
   async function pullSubViaHttpOnce(sub) {
-    if (!token || !subs.has(sub.subId)) return;
+    if (!baseUrl || !token || !subs.has(sub.subId)) return;
     try {
       if (sub.type === "doc") {
         const r = await apiFetch("/api/db/get", { type: "doc", path: sub.path });
@@ -1732,15 +1684,14 @@ function createAiepLocalBackend(baseUrl, role) {
     }
   }
 
-  // Fallback HTTP polling only when WebSocket is temporarily disconnected
   setInterval(() => {
-    if (wsOpen || !token || !subs.size) return;
+    if (!baseUrl || wsOpen || !token || !subs.size) return;
     ensureWsConnected();
     for (const sub of subs.values()) pullSubViaHttpOnce(sub);
   }, 2600);
 
-  // Tablet lock-screen wake-up & network recovery handler
   const handleWakeSync = () => {
+    if (!baseUrl) return;
     if (document.visibilityState && document.visibilityState !== "visible") return;
     if (!token) return;
     if (!wsOpen) {
@@ -1976,9 +1927,8 @@ function createAiepLocalBackend(baseUrl, role) {
 
   AIEP_BACKEND.registerTeacher = localAuth.registerTeacherAccount;
 
-  // Boot session validation
   (async () => {
-    if (token && currentUser) {
+    if (baseUrl && token && currentUser) {
       ensureWsConnected();
       try {
         const me = await apiFetch("/api/auth/me", null, "GET");
@@ -1998,40 +1948,17 @@ function createAiepLocalBackend(baseUrl, role) {
   return { auth: localAuth, db: localDb };
 }
 
-if (typeof window.firebase === "undefined") {
-  window.firebase = {
-    initializeApp: () => ({}),
-    auth: Object.assign(() => ({}), { Auth: { Persistence: { NONE: "none", SESSION: "session" } } }),
-    firestore: Object.assign(() => ({}), {
-      FieldValue: { serverTimestamp: () => new AiepServerTimestampToken() },
-      Timestamp: { fromMillis: ms => new AiepLocalTimestamp(ms) }
-    })
-  };
-}
-if (AIEP_BACKEND.isLocal) {
-  if (window.firebase?.firestore?.FieldValue) {
-    window.firebase.firestore.FieldValue.serverTimestamp = () => new AiepServerTimestampToken();
+// Local-only timestamp/persistence compatibility object (zero external SDK)
+const firebase = {
+  auth: { Auth: { Persistence: { NONE: "none", SESSION: "session" } } },
+  firestore: {
+    FieldValue: { serverTimestamp: () => new AiepServerTimestampToken() },
+    Timestamp: { fromMillis: ms => new AiepLocalTimestamp(ms) }
   }
-  if (window.firebase?.firestore?.Timestamp) {
-    window.firebase.firestore.Timestamp.fromMillis = ms => new AiepLocalTimestamp(ms);
-  }
-}
+};
+window.firebase = firebase;
+const { auth, db } = createAiepLocalBackend(AIEP_BACKEND.serverUrl, "editor");
 
-const { auth, db } = (() => {
-  if (AIEP_BACKEND.isLocal) {
-    return createAiepLocalBackend(AIEP_BACKEND.serverUrl, "editor");
-  }
-  firebase.initializeApp(firebaseConfig);
-  const fAuth = firebase.auth();
-  const fDb = firebase.firestore();
-  fDb.settings({ merge: true, experimentalAutoDetectLongPolling: false, experimentalForceLongPolling: true });
-  try {
-    if (typeof fDb.enablePersistence === "function") {
-      fDb.enablePersistence({ synchronizeTabs: true }).catch(() => {});
-    }
-  } catch {}
-  return { auth: fAuth, db: fDb };
-})();
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 const HW_ROOM_MARKER = "\u200D\u2061\u200D";
@@ -2389,7 +2316,7 @@ const stepsHtml = isIOS
 : `1️⃣ 點擊 Chrome／Edge 網址列右側的 <b>「安裝圖示（🖥️↓）」</b>，或點右上角 <b>「⋮ ➔ 投放、儲存及分享 ➔ 安裝 AiEP 智慧特教平台」</b> 即可安裝至桌面！（若已安裝舊版，可先移除後重新整理頁面再點此按鈕一鍵安裝）`;
 dlg.innerHTML = `<div style="background:#fff;color:#1e293b;max-width:420px;width:100%;border-radius:20px;padding:20px 22px;box-shadow:0 20px 50px rgba(15,23,42,.28);text-align:left;font-family:inherit;border:1.5px solid #e2e8f0">
 <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;padding-bottom:10px;border-bottom:1.5px solid #f1f5f9">
-<img src="./aiep-host-180.png?v=166" alt="AiEP 平台新圖示" width="48" height="48" style="width:48px;height:48px;border-radius:12px;border:1px solid #cbd5e1;flex-shrink:0;background:#f8fafc">
+<img src="./aiep-host-180.png?v=167" alt="AiEP 平台新圖示" width="48" height="48" style="width:48px;height:48px;border-radius:12px;border:1px solid #cbd5e1;flex-shrink:0;background:#f8fafc">
 <div>
 <div style="font-size:17px;font-weight:900;color:#1e3a8a;line-height:1.3">📲 安裝「AiEP 智慧特教平台」桌面圖示</div>
 <div style="font-size:12px;font-weight:800;color:#64748b;margin-top:2px">AiEP 智慧特教評量平台</div>
@@ -2428,7 +2355,7 @@ syncPwaInstallButtonVisibility();
 });
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
 window.addEventListener("load", () => {
-navigator.serviceWorker.register("./sw.js?v=166", { scope: "./", updateViaCache: "none" })
+navigator.serviceWorker.register("./sw.js?v=167", { scope: "./", updateViaCache: "none" })
 .then(reg => { reg.update().catch(() => {}); })
 .catch(() => {});
 syncPwaInstallButtonVisibility();
@@ -8413,7 +8340,7 @@ $("quizSubjectExpandedDrawer").classList.add("hidden");
 $("quizSubjectExpandedDrawer").innerHTML = "";
 }
 if (snap.metadata?.fromCache) {
-$("quizList").innerHTML = '<div class="status">正在等待 Firestore 連線並讀取雲端題庫…</div>';
+$("quizList").innerHTML = '<div class="status">正在連線校內資料庫並讀取題庫…</div>';
 } else {
 clearTimeout(cloudQuizSlowLoadTimer);
 cloudQuizSlowLoadTimer = null;
@@ -8423,7 +8350,7 @@ scheduleHomeworkRoomsDiscoveryOnce(uidAtListen);
 return;
 }
 const cachedNotice = snap.metadata.fromCache
-? '<div class="status">目前顯示暫存題庫，待 Firestore 連線後可開啟課堂。</div>' : "";
+? '<div class="status">目前顯示暫存題庫，待校內伺服器連線後可開啟課堂。</div>' : "";
 window._latestCloudQuizDocs = docs;
 window._latestCloudQuizCacheNotice = cachedNotice;
 window._knownQuizClassGroups = new Set();
@@ -9863,62 +9790,50 @@ if (quizzesUnsub) { quizzesUnsub(); quizzesUnsub = null; }
 }
 });
 
-// ================= v166 Dual-Mode UI Wiring (index.html) =================
+// ================= v167 Pure School-Server UI Wiring (index.html) =================
 (() => {
-  const isLoc = AIEP_BACKEND.isLocal;
-  const storedUrl = AIEP_BACKEND.getStoredServerUrl();
+  const hasUrl = AIEP_BACKEND.hasServerUrl;
+  const curUrl = AIEP_BACKEND.serverUrl || AIEP_BACKEND.getStoredServerUrl();
   const hdrBtn = $("headerBackendSwitchBtn");
   if (hdrBtn) {
-    hdrBtn.textContent = isLoc ? "🏫 資料源：校內伺服器" : "☁️ 資料源：Firebase";
-    hdrBtn.style.background = isLoc ? "rgba(16,185,129,.28)" : "rgba(255,255,255,.16)";
+    hdrBtn.textContent = hasUrl ? "🏫 校內伺服器設定" : "⚠️ 請設定校內伺服器";
+    hdrBtn.style.background = hasUrl ? "rgba(16,185,129,.28)" : "rgba(245,158,11,.38)";
+    hdrBtn.title = hasUrl ? ("目前連線校內伺服器：" + AIEP_BACKEND.serverUrl) : "點此設定校內伺服器網址";
   }
-  const styleActiveBtn = (btn, active, activeBg = "#1e3a8a") => {
-    if (!btn) return;
-    btn.style.background = active ? activeBg : "#ffffff";
-    btn.style.color = active ? "#ffffff" : "#334155";
-    btn.style.borderColor = active ? activeBg : "#cbd5e1";
-  };
-  styleActiveBtn($("authPickFirebaseBtn"), !isLoc, "#1e3a8a");
-  styleActiveBtn($("authPickLocalBtn"), isLoc, "#0f766e");
-  styleActiveBtn($("modalUseFirebaseBtn"), !isLoc, "#1e3a8a");
-  styleActiveBtn($("modalUseLocalBtn"), isLoc, "#0f766e");
+  if ($("authLocalSrvUrlInput")) $("authLocalSrvUrlInput").value = curUrl;
+  if ($("modalLocalSrvUrlInput")) $("modalLocalSrvUrlInput").value = curUrl;
 
-  $("authLocalConfigWrap")?.classList.toggle("hidden", !isLoc);
-  $("registerLocalTeacherBtn")?.classList.toggle("hidden", !isLoc);
-  if ($("authLocalSrvUrlInput")) $("authLocalSrvUrlInput").value = AIEP_BACKEND.serverUrl || storedUrl;
-  if ($("modalLocalSrvUrlInput")) $("modalLocalSrvUrlInput").value = AIEP_BACKEND.serverUrl || storedUrl;
-  if ($("authStatus")) {
-    $("authStatus").textContent = isLoc
-      ? `🏫 目前連線至校內自建伺服器（${AIEP_BACKEND.serverUrl}）。首次使用可直接輸入 Email 與密碼點「✨ 註冊校內教師帳號」。`
-      : "☁️ 目前連線至 Firebase 雲端資料庫。請使用 Firebase Authentication 教師帳號登入。";
-  }
-
-  if (isLoc) {
+  if (hasUrl) {
+    if ($("authStatus")) {
+      $("authStatus").textContent = `🏫 目前連線校內伺服器：${AIEP_BACKEND.serverUrl}`;
+    }
+    if ($("authLocalSrvHealth")) {
+      $("authLocalSrvHealth").style.color = "#0369a1";
+      $("authLocalSrvHealth").textContent = "⏳ 正在檢測校內伺服器連線狀態…";
+    }
     AIEP_BACKEND.probeHealth(AIEP_BACKEND.serverUrl).then(info => {
       if ($("authLocalSrvHealth")) {
         $("authLocalSrvHealth").style.color = "#15803d";
-        $("authLocalSrvHealth").textContent = `🟢 校內伺服器連線正常 (v${info.version}｜已有 ${info.quizCount ?? 0} 份雲端教材)`;
+        $("authLocalSrvHealth").textContent = `🟢 校內伺服器連線正常 (v${info.version}｜目前共有 ${info.quizCount ?? 0} 份教材)`;
       }
-      $("authLocalInviteInput")?.classList.toggle("hidden", !info.requireInviteCode);
+      $("authLocalInviteInput")?.classList.toggle("hidden", !(info.allowRegister && info.requireInviteCode));
       $("registerLocalTeacherBtn")?.classList.toggle("hidden", !info.allowRegister);
     }).catch(err => {
       if ($("authLocalSrvHealth")) {
         $("authLocalSrvHealth").style.color = "#dc2626";
-        $("authLocalSrvHealth").textContent = "🔴 尚未連上校內伺服器：" + (err?.message || "請確認校內電腦已執行 start-aiep.bat");
+        $("authLocalSrvHealth").textContent = "🔴 尚未連上校內伺服器：" + (err?.message || "請確認校內電腦已執行 start-aiep.bat 並更新通道網址");
       }
     });
+  } else {
+    if ($("authLocalSrvHealth")) {
+      $("authLocalSrvHealth").style.color = "#b45309";
+      $("authLocalSrvHealth").textContent = "⚠️ 尚未設定校內伺服器網址！請貼上 start-aiep.bat 顯示的 https://... 網址並按「🔌 測試並套用」。";
+    }
+    if ($("authStatus")) {
+      $("authStatus").textContent = "請先於上方貼上校內伺服器加密網址並套用連線，再登入教師帳號。";
+    }
   }
 
-  $("authPickFirebaseBtn")?.addEventListener("click", () => {
-    if (!isLoc) return;
-    AIEP_BACKEND.switchBackendAndReload("firebase");
-  });
-  $("authPickLocalBtn")?.addEventListener("click", () => {
-    $("authLocalConfigWrap")?.classList.remove("hidden");
-    styleActiveBtn($("authPickFirebaseBtn"), false, "#1e3a8a");
-    styleActiveBtn($("authPickLocalBtn"), true, "#0f766e");
-    $("authLocalSrvUrlInput")?.focus();
-  });
   $("authTestApplySrvBtn")?.addEventListener("click", async () => {
     const raw = $("authLocalSrvUrlInput")?.value || "";
     if ($("authLocalSrvHealth")) {
@@ -9927,7 +9842,7 @@ if (quizzesUnsub) { quizzesUnsub(); quizzesUnsub = null; }
     }
     try {
       const info = await AIEP_BACKEND.probeHealth(raw);
-      AIEP_BACKEND.switchBackendAndReload("local", info.cleanUrl);
+      AIEP_BACKEND.applyServerUrlAndReload(info.cleanUrl);
     } catch (err) {
       if ($("authLocalSrvHealth")) {
         $("authLocalSrvHealth").style.color = "#dc2626";
@@ -9937,7 +9852,7 @@ if (quizzesUnsub) { quizzesUnsub(); quizzesUnsub = null; }
   });
 
   $("registerLocalTeacherBtn")?.addEventListener("click", async () => {
-    if (!AIEP_BACKEND.isLocal || typeof AIEP_BACKEND.registerTeacher !== "function") return;
+    if (typeof AIEP_BACKEND.registerTeacher !== "function") return;
     const email = $("emailInput")?.value?.trim() || "";
     const pw = $("passwordInput")?.value || "";
     const inv = $("authLocalInviteInput")?.value?.trim() || "";
@@ -9952,22 +9867,10 @@ if (quizzesUnsub) { quizzesUnsub(); quizzesUnsub = null; }
 
   hdrBtn?.addEventListener("click", () => {
     $("backendConfigModal")?.classList.toggle("hidden");
+    $("modalLocalSrvUrlInput")?.focus();
   });
   $("closeBackendConfigModalBtn")?.addEventListener("click", () => {
     $("backendConfigModal")?.classList.add("hidden");
-  });
-  $("modalUseFirebaseBtn")?.addEventListener("click", () => {
-    if (!isLoc) {
-      $("backendConfigModal")?.classList.add("hidden");
-      return;
-    }
-    if (confirm("確定切換回「☁️ Firebase 雲端資料庫」模式嗎？（未儲存草稿已自動保留於本機）")) {
-      saveDraft();
-      AIEP_BACKEND.switchBackendAndReload("firebase");
-    }
-  });
-  $("modalUseLocalBtn")?.addEventListener("click", () => {
-    $("modalLocalSrvUrlInput")?.focus();
   });
   $("modalApplyLocalSrvBtn")?.addEventListener("click", async () => {
     const raw = $("modalLocalSrvUrlInput")?.value || "";
@@ -9975,15 +9878,14 @@ if (quizzesUnsub) { quizzesUnsub(); quizzesUnsub = null; }
     try {
       const info = await AIEP_BACKEND.probeHealth(raw);
       saveDraft();
-      AIEP_BACKEND.switchBackendAndReload("local", info.cleanUrl);
+      AIEP_BACKEND.applyServerUrlAndReload(info.cleanUrl);
     } catch (err) {
       setStatus("modalBackendStatus", "連線失敗：" + (err?.message || err), "err");
     }
   });
 
-  // Automatically propagate ?srv=... when clicking any host.html or play.html anchor in Local Mode
   document.addEventListener("click", ev => {
-    if (!AIEP_BACKEND.isLocal || !AIEP_BACKEND.serverUrl) return;
+    if (!AIEP_BACKEND.serverUrl) return;
     const a = ev.target?.closest?.("a[href]");
     if (!a) return;
     const rawHref = a.getAttribute("href") || "";
@@ -24800,7 +24702,7 @@ const bundlePayload = {
 aiepCloudMigrationVersion: 165,
 bundleType: "aiep_cloud_quizzes_and_handouts",
 exportedAt: Date.now(),
-sourceProjectId: AIEP_BACKEND.isLocal ? ("local:" + AIEP_BACKEND.serverUrl) : (firebaseConfig?.projectId || ""),
+sourceProjectId: "local:" + (AIEP_BACKEND.serverUrl || "school-server"),
 quizCount: quizCnt,
 handoutCount: handoutCnt,
 cloudQuizzes: exportedItems,
@@ -25835,7 +25737,7 @@ $("hwRefreshStatsBtn").onclick = () => refreshHomeworkPracticeAnalytics();
 $("hwPurgePhotosBtn").onclick = async () => {
 if (!currentUser || !activeHwModalPin) return;
 const pin = activeHwModalPin;
-if (!confirm("確定要清除此份 24H 作業目前累積的「學生拍照／畫布作品圖」以釋放 Firebase 免費儲存空間嗎？\n\n（放心：學生的答題次數、正確率與成績統計紀錄都會完整保留！）")) return;
+if (!confirm("確定要清除此份 24H 作業目前累積的「學生拍照／畫布作品圖」以釋放校內伺服器資料庫儲存空間嗎？\n\n（放心：學生的答題次數、正確率與成績統計紀錄都會完整保留！）")) return;
 const btn = $("hwPurgePhotosBtn");
 btn.disabled = true;
 try {
@@ -26028,16 +25930,6 @@ st.textContent = err?.message || String(err);
 }
 } finally {
 btn.disabled = false;
-}
-};
-const PLATFORM_FIRESTORE_RULES = "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    function isSignedIn() {\n      return request.auth != null;\n    }\n    function isTeacher() {\n      return isSignedIn() && request.auth.token.firebase.sign_in_provider != 'anonymous';\n    }\n    function isRoomTeacherRead(roomId) {\n      return isTeacher()\n        && exists(/databases/$(database)/documents/rooms/$(roomId))\n        && get(/databases/$(database)/documents/rooms/$(roomId)).data.teacherId == request.auth.uid;\n    }\n    function isRoomTeacherWrite(roomId) {\n      return isTeacher() && (\n        (exists(/databases/$(database)/documents/rooms/$(roomId)) &&\n         get(/databases/$(database)/documents/rooms/$(roomId)).data.teacherId == request.auth.uid) ||\n        (existsAfter(/databases/$(database)/documents/rooms/$(roomId)) &&\n         getAfter(/databases/$(database)/documents/rooms/$(roomId)).data.teacherId == request.auth.uid)\n      );\n    }\n\n    match /quizzes/{quizId} {\n      allow read, delete: if isSignedIn() && resource.data.teacherId == request.auth.uid;\n      allow create: if isTeacher() && request.resource.data.teacherId == request.auth.uid;\n      allow update: if isTeacher()\n        && resource.data.teacherId == request.auth.uid\n        && request.resource.data.teacherId == request.auth.uid;\n    }\n\n    match /rooms/{roomId} {\n      allow get: if isSignedIn();\n      allow list: if isSignedIn() && resource.data.teacherId == request.auth.uid;\n      allow create: if isTeacher() && request.resource.data.teacherId == request.auth.uid;\n      allow update, delete: if isTeacher() && resource.data.teacherId == request.auth.uid;\n\n      match /private/{docId} {\n        allow read: if isRoomTeacherRead(roomId);\n        allow write: if isRoomTeacherWrite(roomId);\n      }\n\n      match /seats/{seatId} {\n        allow read: if isSignedIn();\n        allow create: if isSignedIn() && request.resource.data.uid == request.auth.uid;\n        allow update: if isSignedIn()\n          && resource.data.uid == request.auth.uid\n          && request.resource.data.uid == request.auth.uid;\n        allow delete: if isSignedIn()\n          && (resource.data.uid == request.auth.uid || isRoomTeacherWrite(roomId));\n      }\n\n      match /players/{playerId} {\n        allow read: if isSignedIn();\n        allow create: if isSignedIn()\n          && playerId == request.auth.uid\n          && request.resource.data.uid == request.auth.uid;\n        allow update: if isRoomTeacherWrite(roomId) || (\n          isSignedIn()\n          && playerId == request.auth.uid\n          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['onlineStatus'])\n        );\n        allow delete: if isRoomTeacherWrite(roomId);\n      }\n\n      match /answers/{answerId} {\n        allow read: if isRoomTeacherRead(roomId) || (\n          isSignedIn() && (\n            answerId.matches('^' + request.auth.uid + '_[0-9]+$') ||\n            (resource != null && resource.data.uid == request.auth.uid)\n          )\n        );\n        allow create: if isRoomTeacherWrite(roomId) || (\n          isSignedIn()\n          && answerId == (request.auth.uid + '_' + string(request.resource.data.qIndex))\n          && request.resource.data.uid == request.auth.uid\n          && request.resource.data.qIndex is int\n          && request.resource.data.choiceIndex is int\n          && request.resource.data.choiceIndex >= -1\n          && request.resource.data.choiceIndex <= 3\n        );\n        allow update, delete: if isRoomTeacherWrite(roomId);\n      }\n\n      match /photos/{photoId} {\n        allow read: if isRoomTeacherRead(roomId) || (\n          isSignedIn() && (\n            photoId.matches('^' + request.auth.uid + '_[0-9]+$') ||\n            (resource != null && resource.data.uid == request.auth.uid)\n          )\n        );\n        allow create, update: if isRoomTeacherWrite(roomId) || (\n          isSignedIn()\n          && photoId == (request.auth.uid + '_' + string(request.resource.data.qIndex))\n          && request.resource.data.uid == request.auth.uid\n          && request.resource.data.qIndex is int\n          && request.resource.data.imageDataUrl is string\n          && request.resource.data.imageDataUrl.size() < 450000\n          && request.resource.data.status == 'checking'\n          && (resource == null || resource.data.status != 'passed')\n        );\n        allow delete: if isRoomTeacherWrite(roomId);\n      }\n    }\n  }\n}";
-$("copyFirestoreRulesBtn").onclick = async () => {
-try {
-await navigator.clipboard.writeText(PLATFORM_FIRESTORE_RULES);
-$("copyFirestoreRulesBtn").textContent = "✅ 已複製完整 Firestore 規則！請貼至 Firebase 後台發布";
-setTimeout(() => { $("copyFirestoreRulesBtn").textContent = "📋 複製 Firestore 規則"; }, 3500);
-} catch {
-prompt("請複製以下完整 Firestore 規則，貼至 Firebase Console -> Firestore Database -> 規則（Rules）並按發布：", PLATFORM_FIRESTORE_RULES);
 }
 };
 $("pwaInstallAppBtn")?.addEventListener("click", triggerPwaInstallFlow);
