@@ -9,10 +9,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="AiEP主持台">
-<link rel="manifest" href="./manifest.json?v=165">
+<link rel="manifest" href="./manifest.json?v=166">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20512%20512%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27aiepG%27%20x1%3D%270%25%27%20y1%3D%270%25%27%20x2%3D%27100%25%27%20y2%3D%27100%25%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23049b91%27%2F%3E%3Cstop%20offset%3D%2750%25%27%20stop-color%3D%27%231193b8%27%2F%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23208ae5%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%2716%27%20y%3D%2716%27%20width%3D%27480%27%20height%3D%27480%27%20rx%3D%27118%27%20fill%3D%27url%28%23aiepG%29%27%2F%3E%3Crect%20x%3D%2745%27%20y%3D%2745%27%20width%3D%27422%27%20height%3D%27422%27%20rx%3D%2794%27%20fill%3D%27%23ffffff%27%2F%3E%3Crect%20x%3D%2772%27%20y%3D%2772%27%20width%3D%27368%27%20height%3D%27368%27%20rx%3D%2774%27%20fill%3D%27url%28%23aiepG%29%27%2F%3E%3Cpath%20fill%3D%27%23ffffff%27%20fill-rule%3D%27evenodd%27%20d%3D%27M98%20316%20L138%20196%20H168%20L208%20316%20H181%20L173%20289%20H133%20L125%20316%20Z%20M140%20268%20H166%20L153%20224%20Z%27%2F%3E%3Crect%20x%3D%27222%27%20y%3D%27228%27%20width%3D%2722%27%20height%3D%2788%27%20rx%3D%273%27%20fill%3D%27%23ffffff%27%2F%3E%3Cpath%20fill%3D%27%23ffffff%27%20d%3D%27M266%20196%20H338%20V218%20H290%20V245%20H331%20V266%20H290%20V294%20H340%20V316%20H266%20Z%27%2F%3E%3Cpath%20fill%3D%27%23ffffff%27%20fill-rule%3D%27evenodd%27%20d%3D%27M356%20196%20H394%20A39%2039%200%200%201%20394%20274%20H380%20V316%20H356%20Z%20M380%20218%20V252%20H393%20A17%2017%200%200%200%20393%20218%20Z%27%2F%3E%3Ccircle%20cx%3D%27233%27%20cy%3D%27198%27%20r%3D%2721%27%20fill%3D%27%23ff1a24%27%2F%3E%3C%2Fsvg%3E">
-<link rel="icon" type="image/png" sizes="192x192" href="./aiep-host-192.png?v=165">
-<link rel="apple-touch-icon" sizes="180x180" href="./aiep-host-180.png?v=165">
+<link rel="icon" type="image/png" sizes="192x192" href="./aiep-host-192.png?v=166">
+<link rel="apple-touch-icon" sizes="180x180" href="./aiep-host-180.png?v=166">
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
@@ -140,6 +140,7 @@
 <span id="headerPin" class="pinTag hidden">PIN: ------</span>
 </div>
 <div style="display:flex;gap:8px;align-items:center">
+<span id="hostBackendModePill" style="font-size:12px;font-weight:900;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);white-space:nowrap">☁️ Firebase</span>
 <button id="pwaInstallAppBtn" class="btnLight hidden" type="button" title="安裝為全螢幕應用程式">📲 安裝桌面 App</button>
 <button id="hostHeaderSeatPhotosBtn" class="btnLight" type="button" title="在本機設定座號對應學生照片（顯示於排行榜與頒獎台，照片僅存本機不外傳）">📸 學生照片</button>
 <button id="soundToggleBtn" class="btnLight" type="button">🔊 音效：開</button>
@@ -152,10 +153,21 @@
 <section id="setupView" class="card" style="max-width:680px;margin:20px auto;width:100%">
 <div id="hostLoginBox" class="hidden">
 <h2 style="margin-top:0;color:var(--purple)">教師登入以啟動主持端</h2>
+<div style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px;padding:10px 12px;margin-bottom:12px;display:grid;gap:8px">
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button id="hostPickFirebaseBtn" type="button" class="btnLight" style="flex:1;padding:7px 10px;font-size:12.5px;font-weight:900">☁️ Firebase 雲端</button>
+<button id="hostPickLocalBtn" type="button" class="btnLight" style="flex:1;padding:7px 10px;font-size:12.5px;font-weight:900">🏫 校內自建伺服器</button>
+</div>
+<div id="hostLocalSrvWrap" class="hidden" style="display:flex;gap:6px;flex-wrap:wrap">
+<input id="hostLocalSrvInput" type="url" placeholder="貼上校內伺服器 https://... 網址" style="flex:1;min-width:200px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:9px;font-size:13px">
+<button id="hostApplyLocalSrvBtn" type="button" class="btnPrimary" style="padding:8px 12px;font-size:12.5px">🔌 套用連線</button>
+</div>
+</div>
 <div style="display:grid;gap:10px">
 <input id="hostEmail" type="email" placeholder="教師 Email" style="padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px">
 <input id="hostPass" type="password" placeholder="密碼" style="padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px">
 <button id="hostLoginBtn" class="btnPrimary">登入</button>
+<button id="hostRegisterLocalBtn" type="button" class="btnLight hidden" style="border:1.5px solid #10b981;background:#ecfdf5;color:#065f46;font-weight:900">✨ 首次使用：註冊校內教師帳號</button>
 </div>
 </div>
 <div id="activeRoomsResumeBox" class="activeResumeBox hidden"></div>
@@ -754,10 +766,655 @@ messagingSenderId: "750702770422",
 appId: "1:750702770422:web:99d24412a55a69033ed4d7",
 measurementId: "G-NX1J2B4V1S"
 };
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.firestore();
-db.settings({ merge: true, experimentalAutoDetectLongPolling: false, experimentalForceLongPolling: true });
+
+// ================= AiEP v166 Dual-Mode Backend Adapter (Windows Local SQLite+WS <-> Firebase Cloud) =================
+class AiepServerTimestampToken {
+  toJSON() { return { __aiepTs: "server" }; }
+}
+class AiepLocalTimestamp {
+  constructor(ms) {
+    const n = Number(ms) || Date.now();
+    this._ms = n;
+    this.seconds = Math.floor(n / 1000);
+    this.nanoseconds = Math.max(0, (n % 1000) * 1000000);
+  }
+  toMillis() { return this._ms; }
+  toDate() { return new Date(this._ms); }
+  valueOf() { return this._ms; }
+  toJSON() { return { __tsMs: this._ms }; }
+}
+function hydrateAiepLocalData(val) {
+  if (val === null || val === undefined || typeof val !== "object") return val;
+  if (val instanceof AiepLocalTimestamp || val instanceof AiepServerTimestampToken) return val;
+  if (typeof val.__tsMs === "number") return new AiepLocalTimestamp(val.__tsMs);
+  if (Array.isArray(val)) return val.map(hydrateAiepLocalData);
+  const out = {};
+  for (const [k, v] of Object.entries(val)) out[k] = hydrateAiepLocalData(v);
+  return out;
+}
+function normalizeAiepServerUrl(raw) {
+  let s = String(raw || "").trim();
+  if (!s || /^(?:firebase|cloud)$/i.test(s)) return "";
+  if (!/^https?:\/\//i.test(s)) {
+    const isLan = /^(?:localhost|127\.0\.0\.1|10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)/i.test(s);
+    s = (isLan ? "http://" : "https://") + s;
+  }
+  try {
+    const u = new URL(s);
+    let p = u.pathname.replace(/\/+$/, "");
+    p = p.replace(/\/(?:index|host|play)\.html$/i, "").replace(/\/api(?:\/health)?$/i, "");
+    return u.origin + p;
+  } catch {
+    return "";
+  }
+}
+const AIEP_BACKEND = (() => {
+  const role = "host";
+  const MODE_KEY = "aiepBackendModeV1";
+  const URL_KEY = "aiepLocalServerUrlV1";
+  const PLAY_SESS_KEY = "aiepPlayActiveSrvV1";
+  let mode = "firebase";
+  let serverUrl = "";
+  const isDirectNodePort = location.port === "8787";
+  try {
+    const params = new URLSearchParams(location.search);
+    const hasSrv = params.has("srv");
+    const rawSrv = params.get("srv") || "";
+    if (hasSrv) {
+      if (!rawSrv || /^(?:firebase|cloud)$/i.test(rawSrv)) {
+        mode = "firebase";
+        if (role === "play") {
+          try { sessionStorage.removeItem(PLAY_SESS_KEY); } catch {}
+        } else {
+          try { localStorage.setItem(MODE_KEY, "firebase"); } catch {}
+        }
+      } else {
+        const clean = normalizeAiepServerUrl(rawSrv);
+        if (clean) {
+          mode = "local";
+          serverUrl = clean;
+          if (role === "play") {
+            try { sessionStorage.setItem(PLAY_SESS_KEY, clean); } catch {}
+          } else {
+            try {
+              localStorage.setItem(URL_KEY, clean);
+              localStorage.setItem(MODE_KEY, "local");
+            } catch {}
+          }
+        }
+      }
+    } else if (role === "play") {
+      let sessUrl = "";
+      try { sessUrl = normalizeAiepServerUrl(sessionStorage.getItem(PLAY_SESS_KEY) || ""); } catch {}
+      let lsMode = "", lsUrl = "";
+      try {
+        lsMode = localStorage.getItem(MODE_KEY) || "";
+        lsUrl = normalizeAiepServerUrl(localStorage.getItem(URL_KEY) || "");
+      } catch {}
+      if (params.get("pin") && lsMode !== "local") {
+        sessUrl = "";
+        try { sessionStorage.removeItem(PLAY_SESS_KEY); } catch {}
+      }
+      if (sessUrl) {
+        mode = "local";
+        serverUrl = sessUrl;
+      } else if (lsMode === "local" && lsUrl) {
+        mode = "local";
+        serverUrl = lsUrl;
+      } else if (isDirectNodePort) {
+        mode = "local";
+        serverUrl = location.origin;
+      }
+    } else {
+      let savedMode = "", savedUrl = "";
+      try {
+        savedMode = localStorage.getItem(MODE_KEY) || "";
+        savedUrl = normalizeAiepServerUrl(localStorage.getItem(URL_KEY) || "");
+      } catch {}
+      if (!savedUrl && isDirectNodePort) savedUrl = location.origin;
+      serverUrl = savedUrl;
+      if ((savedMode === "local" || (!savedMode && isDirectNodePort)) && serverUrl) {
+        mode = "local";
+      }
+    }
+  } catch {}
+
+  async function probeHealth(testUrl) {
+    const target = normalizeAiepServerUrl(testUrl || serverUrl);
+    if (!target) throw new Error("請先輸入校內伺服器網址（如 https://xxxx.trycloudflare.com 或 http://localhost:8787）。");
+    if (location.protocol === "https:" && /^http:\/\//i.test(target) && !/^http:\/\/(?:localhost|127\.0\.0\.1)(?::|$)/i.test(target)) {
+      throw new Error("GitHub Pages 為 HTTPS 安全網頁，校內伺服器請使用 Cloudflare Tunnel 的 https:// 加密網址（本機測試可用 http://localhost:8787）。");
+    }
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 6500) : null;
+    try {
+      const res = await fetch(target + "/api/health", {
+        method: "GET",
+        cache: "no-store",
+        ...(ctrl ? { signal: ctrl.signal } : {})
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      if (!data?.ok || data.service !== "aiep-local-server") {
+        throw new Error("此網址回應非 AiEP 校內伺服器");
+      }
+      return { ...data, cleanUrl: target };
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  function switchBackendAndReload(nextMode, nextUrl = "") {
+    const clean = normalizeAiepServerUrl(nextUrl || serverUrl);
+    if (nextMode === "local" && !clean) {
+      throw new Error("請先填入有效的校內伺服器網址。");
+    }
+    const u = new URL(location.href);
+    if (role === "play") {
+      if (nextMode === "local") {
+        try { sessionStorage.setItem(PLAY_SESS_KEY, clean); } catch {}
+        u.searchParams.set("srv", clean);
+      } else {
+        try { sessionStorage.removeItem(PLAY_SESS_KEY); } catch {}
+        u.searchParams.delete("srv");
+      }
+    } else {
+      try {
+        if (clean) localStorage.setItem(URL_KEY, clean);
+        localStorage.setItem(MODE_KEY, nextMode === "local" ? "local" : "firebase");
+      } catch {}
+      u.searchParams.delete("srv");
+    }
+    location.replace(u.href);
+  }
+
+  function decorateUrl(rawHref) {
+    try {
+      const u = new URL(rawHref, location.href);
+      if (mode === "local" && serverUrl) u.searchParams.set("srv", serverUrl);
+      else u.searchParams.delete("srv");
+      return u.href;
+    } catch {
+      return rawHref;
+    }
+  }
+
+  return {
+    role,
+    mode,
+    isLocal: mode === "local" && Boolean(serverUrl),
+    serverUrl,
+    getStoredServerUrl: () => {
+      try { return normalizeAiepServerUrl(localStorage.getItem(URL_KEY) || serverUrl || "http://localhost:8787"); }
+      catch { return serverUrl || "http://localhost:8787"; }
+    },
+    normalizeUrl: normalizeAiepServerUrl,
+    probeHealth,
+    switchBackendAndReload,
+    decorateUrl,
+    registerTeacher: null
+  };
+})();
+
+function createAiepLocalBackend(baseUrl, role) {
+  const SESS_KEY = (role === "play" ? "aiepLocalAnonSessV1:" : "aiepLocalTeacherSessV1:") + baseUrl;
+  const store = role === "play"
+    ? {
+        get: () => { try { return sessionStorage.getItem(SESS_KEY) || localStorage.getItem(SESS_KEY); } catch { return null; } },
+        set: v => { try { sessionStorage.setItem(SESS_KEY, v); } catch { try { localStorage.setItem(SESS_KEY, v); } catch {} } },
+        del: () => { try { sessionStorage.removeItem(SESS_KEY); } catch {} try { localStorage.removeItem(SESS_KEY); } catch {} }
+      }
+    : {
+        get: () => { try { return localStorage.getItem(SESS_KEY); } catch { return null; } },
+        set: v => { try { localStorage.setItem(SESS_KEY, v); } catch {} },
+        del: () => { try { localStorage.removeItem(SESS_KEY); } catch {} }
+      };
+
+  let token = "";
+  let currentUser = null;
+  let authReady = false;
+  const authListeners = new Set();
+
+  try {
+    const saved = JSON.parse(store.get() || "null");
+    if (saved?.token && saved?.user?.uid && (!saved.user.exp || Date.now() < saved.user.exp - 60000)) {
+      token = saved.token;
+      currentUser = saved.user;
+    }
+  } catch {}
+
+  function notifyAuth() {
+    for (const cb of [...authListeners]) {
+      try { cb(currentUser); } catch (e) { console.error(e); }
+    }
+  }
+
+  function saveSession(nextUser, nextToken) {
+    currentUser = nextUser || null;
+    token = nextToken || "";
+    if (currentUser && token) store.set(JSON.stringify({ user: currentUser, token }));
+    else store.del();
+    syncWsAuth();
+    notifyAuth();
+  }
+
+  async function apiFetch(apiPath, bodyObj = null, method = "POST") {
+    const headers = { "Content-Type": "application/json" };
+    if (token) headers["Authorization"] = "Bearer " + token;
+    const res = await fetch(baseUrl + apiPath, {
+      method,
+      headers,
+      cache: "no-store",
+      ...(bodyObj !== null && method !== "GET" ? { body: JSON.stringify(bodyObj) } : {})
+    });
+    let data = null;
+    try { data = await res.json(); } catch {}
+    if (!res.ok || !data?.ok) {
+      const err = new Error(data?.error || ("校內伺服器連線錯誤 (" + res.status + ")"));
+      err.code = data?.code || (res.status === 403 ? "permission-denied" : res.status === 404 ? "not-found" : res.status === 409 ? "aborted" : "unavailable");
+      err.status = res.status;
+      err.conflict = Boolean(data?.conflict);
+      throw err;
+    }
+    return data;
+  }
+
+  // WebSocket Realtime Push + Visibility Wake-up + HTTP Fallback Poll
+  let ws = null;
+  let wsOpen = false;
+  let wsReconnectTimer = null;
+  let subSeq = 0;
+  const subs = new Map();
+
+  function sendWs(obj) {
+    if (ws && wsOpen && ws.readyState === 1) {
+      try { ws.send(JSON.stringify(obj)); return true; } catch {}
+    }
+    return false;
+  }
+
+  function registerSubOverWs(sub) {
+    if (!wsOpen || !token) return;
+    if (sub.type === "doc") {
+      sendWs({ type: "sub_doc", subId: sub.subId, path: sub.path });
+    } else {
+      sendWs({ type: "sub_col", subId: sub.subId, path: sub.path, wheres: sub.wheres });
+    }
+  }
+
+  function syncWsAuth() {
+    if (ws && wsOpen) {
+      sendWs({ type: "auth", token });
+      if (token) {
+        for (const sub of subs.values()) registerSubOverWs(sub);
+      }
+    } else if (token) {
+      ensureWsConnected();
+    }
+  }
+
+  function scheduleWsReconnect(delayMs = 1500) {
+    if (wsReconnectTimer) return;
+    wsReconnectTimer = setTimeout(() => {
+      wsReconnectTimer = null;
+      if (subs.size > 0 || token) ensureWsConnected();
+    }, delayMs);
+  }
+
+  function ensureWsConnected() {
+    if (ws && (ws.readyState === 0 || ws.readyState === 1)) return;
+    const wsBase = baseUrl.replace(/^http/i, "ws");
+    try {
+      ws = new WebSocket(wsBase + "/ws?token=" + encodeURIComponent(token || ""));
+    } catch {
+      scheduleWsReconnect(2500);
+      return;
+    }
+    ws.onopen = () => {
+      wsOpen = true;
+      if (token) {
+        sendWs({ type: "auth", token });
+        for (const sub of subs.values()) registerSubOverWs(sub);
+      }
+    };
+    ws.onmessage = ev => {
+      let msg;
+      try { msg = JSON.parse(ev.data); } catch { return; }
+      if (msg.type === "doc_snap") {
+        const sub = subs.get(msg.subId);
+        if (sub) deliverDocSnap(sub, msg.exists ? msg.data : null, msg.id, msg.rev);
+      } else if (msg.type === "col_snap") {
+        const sub = subs.get(msg.subId);
+        if (sub) deliverColSnap(sub, Array.isArray(msg.docs) ? msg.docs : []);
+      } else if (msg.type === "sub_err") {
+        const sub = subs.get(msg.subId);
+        if (sub && typeof sub.onError === "function") {
+          const e = new Error(msg.error || "訂閱失敗");
+          e.code = msg.code || "permission-denied";
+          sub.onError(e);
+        }
+      }
+    };
+    ws.onclose = () => {
+      wsOpen = false;
+      ws = null;
+      if (subs.size > 0 || token) scheduleWsReconnect(1600);
+    };
+    ws.onerror = () => {
+      wsOpen = false;
+    };
+  }
+
+  async function pullSubViaHttpOnce(sub) {
+    if (!token || !subs.has(sub.subId)) return;
+    try {
+      if (sub.type === "doc") {
+        const r = await apiFetch("/api/db/get", { type: "doc", path: sub.path });
+        if (subs.has(sub.subId)) deliverDocSnap(sub, r.exists ? r.data : null, r.id, r.rev);
+      } else {
+        const r = await apiFetch("/api/db/get", { type: "col", path: sub.path, wheres: sub.wheres });
+        if (subs.has(sub.subId)) deliverColSnap(sub, Array.isArray(r.docs) ? r.docs : []);
+      }
+    } catch (err) {
+      if (subs.has(sub.subId) && typeof sub.onError === "function") sub.onError(err);
+    }
+  }
+
+  // Fallback HTTP polling only when WebSocket is temporarily disconnected
+  setInterval(() => {
+    if (wsOpen || !token || !subs.size) return;
+    ensureWsConnected();
+    for (const sub of subs.values()) pullSubViaHttpOnce(sub);
+  }, 2600);
+
+  // Tablet lock-screen wake-up & network recovery handler
+  const handleWakeSync = () => {
+    if (document.visibilityState && document.visibilityState !== "visible") return;
+    if (!token) return;
+    if (!wsOpen) {
+      ensureWsConnected();
+      for (const sub of subs.values()) pullSubViaHttpOnce(sub);
+    } else {
+      sendWs({ type: "ping" });
+      for (const sub of subs.values()) registerSubOverWs(sub);
+    }
+  };
+  document.addEventListener("visibilitychange", handleWakeSync);
+  window.addEventListener("online", handleWakeSync);
+
+  function parseSnapArgs(args) {
+    if (args[0] && typeof args[0] === "object" && typeof args[0] !== "function") {
+      return { onNext: args[1], onError: args[2] };
+    }
+    return { onNext: args[0], onError: args[1] };
+  }
+
+  function makeDocSnap(docPath, docId, rawData, rev = "NONE") {
+    const exists = rawData !== null && rawData !== undefined;
+    return {
+      id: String(docId || docPath.split("/").pop() || ""),
+      exists,
+      ref: makeDocRef(docPath),
+      _rev: rev,
+      metadata: { fromCache: false, hasPendingWrites: false },
+      data: () => (exists ? hydrateAiepLocalData(rawData) : undefined)
+    };
+  }
+
+  function deliverDocSnap(sub, rawData, docId, rev) {
+    if (typeof sub.onNext !== "function") return;
+    const sig = JSON.stringify({ exists: rawData !== null && rawData !== undefined, rawData });
+    if (sub.deliveredOnce && sub.lastSig === sig) return;
+    sub.deliveredOnce = true;
+    sub.lastSig = sig;
+    sub.onNext(makeDocSnap(sub.path, docId, rawData, rev));
+  }
+
+  function deliverColSnap(sub, rows) {
+    if (typeof sub.onNext !== "function") return;
+    const docs = [];
+    const changes = [];
+    const nextMap = new Map();
+    for (const r of rows) {
+      const dPath = sub.path + "/" + r.id;
+      const snap = makeDocSnap(dPath, r.id, r.data);
+      docs.push(snap);
+      const jStr = JSON.stringify(r.data);
+      const prev = sub.prevMap.get(r.id);
+      if (!prev) changes.push({ type: "added", doc: snap });
+      else if (prev.json !== jStr) changes.push({ type: "modified", doc: snap });
+      nextMap.set(r.id, { json: jStr, snap });
+    }
+    for (const [oldId, oldEntry] of sub.prevMap.entries()) {
+      if (!nextMap.has(oldId)) changes.push({ type: "removed", doc: oldEntry.snap });
+    }
+    if (sub.deliveredOnce && changes.length === 0) return;
+    sub.deliveredOnce = true;
+    sub.prevMap = nextMap;
+    sub.onNext({
+      docs,
+      size: docs.length,
+      empty: docs.length === 0,
+      metadata: { fromCache: false, hasPendingWrites: false },
+      forEach: cb => docs.forEach(cb),
+      docChanges: () => changes
+    });
+  }
+
+  function makeDocRef(docPath) {
+    const cleanPath = String(docPath).replace(/^\/+|\/+$/g, "");
+    const id = cleanPath.split("/").pop();
+    return {
+      id,
+      path: cleanPath,
+      collection: subName => makeColRef(cleanPath + "/" + subName),
+      get: async () => {
+        const r = await apiFetch("/api/db/get", { type: "doc", path: cleanPath });
+        return makeDocSnap(cleanPath, r.id || id, r.exists ? r.data : null, r.rev);
+      },
+      set: async (data, opts) => {
+        await apiFetch("/api/db/write", { op: "set", path: cleanPath, data, merge: Boolean(opts?.merge) });
+      },
+      update: async data => {
+        await apiFetch("/api/db/write", { op: "update", path: cleanPath, data });
+      },
+      delete: async () => {
+        await apiFetch("/api/db/write", { op: "delete", path: cleanPath });
+      },
+      onSnapshot: (...args) => {
+        const { onNext, onError } = parseSnapArgs(args);
+        const subId = "s" + (++subSeq);
+        const sub = { subId, type: "doc", path: cleanPath, onNext, onError, deliveredOnce: false, lastSig: "" };
+        subs.set(subId, sub);
+        ensureWsConnected();
+        if (wsOpen && token) registerSubOverWs(sub);
+        else pullSubViaHttpOnce(sub);
+        return () => {
+          subs.delete(subId);
+          sendWs({ type: "unsub", subId });
+        };
+      }
+    };
+  }
+
+  function makeColRef(colPath, wheres = []) {
+    const cleanCol = String(colPath).replace(/^\/+|\/+$/g, "");
+    return {
+      path: cleanCol,
+      doc: docId => {
+        const id = docId ? String(docId) : (crypto.randomUUID ? crypto.randomUUID().replace(/-/g, "").slice(0, 20) : ("id" + Date.now() + Math.random().toString(36).slice(2, 8)));
+        return makeDocRef(cleanCol + "/" + id);
+      },
+      where: (field, op, val) => makeColRef(cleanCol, [...wheres, [field, op, val]]),
+      add: async data => {
+        const r = await apiFetch("/api/db/write", { op: "add", path: cleanCol, data });
+        return makeDocRef(cleanCol + "/" + r.id);
+      },
+      get: async () => {
+        const r = await apiFetch("/api/db/get", { type: "col", path: cleanCol, wheres });
+        const rows = Array.isArray(r.docs) ? r.docs : [];
+        const docs = rows.map(item => makeDocSnap(cleanCol + "/" + item.id, item.id, item.data));
+        return {
+          docs,
+          size: docs.length,
+          empty: docs.length === 0,
+          metadata: { fromCache: false, hasPendingWrites: false },
+          forEach: cb => docs.forEach(cb),
+          docChanges: () => docs.map(d => ({ type: "added", doc: d }))
+        };
+      },
+      onSnapshot: (...args) => {
+        const { onNext, onError } = parseSnapArgs(args);
+        const subId = "s" + (++subSeq);
+        const sub = { subId, type: "col", path: cleanCol, wheres, onNext, onError, prevMap: new Map(), deliveredOnce: false };
+        subs.set(subId, sub);
+        ensureWsConnected();
+        if (wsOpen && token) registerSubOverWs(sub);
+        else pullSubViaHttpOnce(sub);
+        return () => {
+          subs.delete(subId);
+          sendWs({ type: "unsub", subId });
+        };
+      }
+    };
+  }
+
+  const localDb = {
+    settings: () => {},
+    enablePersistence: async () => {},
+    disableNetwork: async () => {},
+    enableNetwork: async () => { handleWakeSync(); },
+    collection: name => makeColRef(name),
+    batch: () => {
+      const ops = [];
+      return {
+        set: (ref, data, opts) => ops.push({ op: "set", path: ref.path, data, merge: Boolean(opts?.merge) }),
+        update: (ref, data) => ops.push({ op: "update", path: ref.path, data }),
+        delete: ref => ops.push({ op: "delete", path: ref.path }),
+        commit: async () => {
+          if (!ops.length) return;
+          await apiFetch("/api/db/batch", { ops });
+        }
+      };
+    },
+    runTransaction: async updateFn => {
+      for (let attempt = 0; attempt < 6; attempt++) {
+        const preconditions = [];
+        const ops = [];
+        const tx = {
+          get: async ref => {
+            const r = await apiFetch("/api/db/get", { type: "doc", path: ref.path });
+            preconditions.push({ path: ref.path, expectedRev: r.rev || "NONE" });
+            return makeDocSnap(ref.path, r.id || ref.id, r.exists ? r.data : null, r.rev);
+          },
+          set: (ref, data, opts) => ops.push({ op: "set", path: ref.path, data, merge: Boolean(opts?.merge) }),
+          update: (ref, data) => ops.push({ op: "update", path: ref.path, data }),
+          delete: ref => ops.push({ op: "delete", path: ref.path })
+        };
+        const res = await updateFn(tx);
+        if (!ops.length) return res;
+        try {
+          await apiFetch("/api/db/tx", { preconditions, ops });
+          return res;
+        } catch (err) {
+          if (err?.conflict && attempt < 5) {
+            await new Promise(r => setTimeout(r, 40 + attempt * 50));
+            continue;
+          }
+          throw err;
+        }
+      }
+      throw new Error("交易重試次數已達上限，請再試一次。");
+    }
+  };
+
+  const localAuth = {
+    get currentUser() { return currentUser; },
+    get uid() { return currentUser?.uid || ""; },
+    setPersistence: async () => {},
+    onAuthStateChanged: cb => {
+      authListeners.add(cb);
+      if (authReady) {
+        queueMicrotask(() => { if (authListeners.has(cb)) cb(currentUser); });
+      }
+      return () => authListeners.delete(cb);
+    },
+    signInWithEmailAndPassword: async (email, password) => {
+      const r = await apiFetch("/api/auth/login", { email, password });
+      saveSession(r.user, r.token);
+      return { user: r.user };
+    },
+    registerTeacherAccount: async (email, password, inviteCode = "") => {
+      const r = await apiFetch("/api/auth/register", { email, password, inviteCode });
+      saveSession(r.user, r.token);
+      return { user: r.user };
+    },
+    signInAnonymously: async () => {
+      if (currentUser && currentUser.isAnonymous && token) {
+        return { user: currentUser };
+      }
+      const r = await apiFetch("/api/auth/anonymous", {});
+      saveSession(r.user, r.token);
+      return { user: r.user };
+    },
+    signOut: async () => {
+      saveSession(null, "");
+    }
+  };
+
+  AIEP_BACKEND.registerTeacher = localAuth.registerTeacherAccount;
+
+  // Boot session validation
+  (async () => {
+    if (token && currentUser) {
+      ensureWsConnected();
+      try {
+        const me = await apiFetch("/api/auth/me", null, "GET");
+        if (me?.user) currentUser = me.user;
+      } catch (err) {
+        if (err?.status === 401) {
+          currentUser = null;
+          token = "";
+          store.del();
+        }
+      }
+    }
+    authReady = true;
+    notifyAuth();
+  })();
+
+  return { auth: localAuth, db: localDb };
+}
+
+if (typeof window.firebase === "undefined") {
+  window.firebase = {
+    initializeApp: () => ({}),
+    auth: Object.assign(() => ({}), { Auth: { Persistence: { NONE: "none", SESSION: "session" } } }),
+    firestore: Object.assign(() => ({}), {
+      FieldValue: { serverTimestamp: () => new AiepServerTimestampToken() },
+      Timestamp: { fromMillis: ms => new AiepLocalTimestamp(ms) }
+    })
+  };
+}
+if (AIEP_BACKEND.isLocal) {
+  if (window.firebase?.firestore?.FieldValue) {
+    window.firebase.firestore.FieldValue.serverTimestamp = () => new AiepServerTimestampToken();
+  }
+  if (window.firebase?.firestore?.Timestamp) {
+    window.firebase.firestore.Timestamp.fromMillis = ms => new AiepLocalTimestamp(ms);
+  }
+}
+
+const { auth, db } = (() => {
+  if (AIEP_BACKEND.isLocal) {
+    return createAiepLocalBackend(AIEP_BACKEND.serverUrl, "host");
+  }
+  firebase.initializeApp(firebaseConfig);
+  const fAuth = firebase.auth();
+  const fDb = firebase.firestore();
+  fDb.settings({ merge: true, experimentalAutoDetectLongPolling: false, experimentalForceLongPolling: true });
+  return { auth: fAuth, db: fDb };
+})();
 const stamp = firebase.firestore.FieldValue.serverTimestamp;
 const $ = id => document.getElementById(id);
 let teacher;
@@ -1483,7 +2140,7 @@ const stepsHtml = isIOS
 : `1️⃣ 點擊 Chrome／Edge 網址列右側的 <b>「安裝圖示（🖥️↓）」</b>，或點右上角 <b>「⋮ ➔ 投放、儲存及分享 ➔ 安裝 AiEP 智慧特教平台」</b> 即可安裝至桌面！（若已安裝舊版，可先移除後重新整理頁面再點此按鈕一鍵安裝）`;
 dlg.innerHTML = `<div style="background:#fff;color:#1e293b;max-width:420px;width:100%;border-radius:20px;padding:20px 22px;box-shadow:0 20px 50px rgba(15,23,42,.28);text-align:left;font-family:inherit;border:1.5px solid #e2e8f0">
 <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;padding-bottom:10px;border-bottom:1.5px solid #f1f5f9">
-<img src="./aiep-host-180.png?v=165" alt="AiEP 平台新圖示" width="48" height="48" style="width:48px;height:48px;border-radius:12px;border:1px solid #cbd5e1;flex-shrink:0;background:#f8fafc">
+<img src="./aiep-host-180.png?v=166" alt="AiEP 平台新圖示" width="48" height="48" style="width:48px;height:48px;border-radius:12px;border:1px solid #cbd5e1;flex-shrink:0;background:#f8fafc">
 <div>
 <div style="font-size:17px;font-weight:900;color:#1e3a8a;line-height:1.3">📲 安裝「AiEP 智慧特教平台」桌面圖示</div>
 <div style="font-size:12px;font-weight:800;color:#64748b;margin-top:2px">AiEP 智慧特教評量平台</div>
@@ -1522,7 +2179,7 @@ syncPwaInstallButtonVisibility();
 });
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
 window.addEventListener("load", () => {
-navigator.serviceWorker.register("./sw.js?v=165", { scope: "./", updateViaCache: "none" })
+navigator.serviceWorker.register("./sw.js?v=166", { scope: "./", updateViaCache: "none" })
 .then(reg => { reg.update().catch(() => {}); })
 .catch(() => {});
 syncPwaInstallButtonVisibility();
@@ -3613,7 +4270,7 @@ rq.imageBase64 = await shrinkB64(rq.imageBase64, 420, 0.72);
 }
 }
 }
-if (new TextEncoder().encode(JSON.stringify(data)).length > 950000) {
+if (new TextEncoder().encode(JSON.stringify(data)).length > (AIEP_BACKEND.isLocal ? 25000000 : 950000)) {
 throw new Error("題庫太大，請減少圖片或把題庫分成兩份再開啟課堂。");
 }
 for (let attempt = 0; attempt < 15; attempt++) {
@@ -3902,6 +4559,9 @@ lastPlayerPushAt = Date.now();
 lastAnswerPushAt = Date.now();
 const url = new URL("play.html", location.href);
 url.searchParams.set("pin", ref.id);
+if (AIEP_BACKEND.isLocal && AIEP_BACKEND.serverUrl) {
+url.searchParams.set("srv", AIEP_BACKEND.serverUrl);
+}
 $("headerPin").textContent = "PIN: " + ref.id;
 $("headerPin").classList.remove("hidden");
 $("endRoomBtn").classList.remove("hidden");
@@ -11935,6 +12595,52 @@ renderHostActionEvalPanel(true);
 };
 $("commitActionEvalResultsBtn").onclick = () => commitCurrentQuestionActionEvaluations(false);
 $("commitActionAndFinishBtn").onclick = () => commitCurrentQuestionActionEvaluations(true);
+
+(() => {
+  const isLoc = AIEP_BACKEND.isLocal;
+  const pill = $("hostBackendModePill");
+  if (pill) {
+    pill.textContent = isLoc ? "🏫 校內伺服器" : "☁️ Firebase";
+    pill.style.background = isLoc ? "rgba(16,185,129,.3)" : "rgba(255,255,255,.16)";
+    pill.title = isLoc ? ("目前連線校內伺服器：" + AIEP_BACKEND.serverUrl) : "目前連線 Firebase 雲端資料庫";
+  }
+  $("hostLocalSrvWrap")?.classList.toggle("hidden", !isLoc);
+  $("hostRegisterLocalBtn")?.classList.toggle("hidden", !isLoc);
+  if ($("hostLocalSrvInput")) $("hostLocalSrvInput").value = AIEP_BACKEND.serverUrl || AIEP_BACKEND.getStoredServerUrl();
+  if ($("hostPickFirebaseBtn")) {
+    $("hostPickFirebaseBtn").style.background = !isLoc ? "#1e3a8a" : "#fff";
+    $("hostPickFirebaseBtn").style.color = !isLoc ? "#fff" : "#334155";
+  }
+  if ($("hostPickLocalBtn")) {
+    $("hostPickLocalBtn").style.background = isLoc ? "#0f766e" : "#fff";
+    $("hostPickLocalBtn").style.color = isLoc ? "#fff" : "#334155";
+  }
+  $("hostPickFirebaseBtn")?.addEventListener("click", () => {
+    if (isLoc) AIEP_BACKEND.switchBackendAndReload("firebase");
+  });
+  $("hostPickLocalBtn")?.addEventListener("click", () => {
+    $("hostLocalSrvWrap")?.classList.remove("hidden");
+    $("hostLocalSrvInput")?.focus();
+  });
+  $("hostApplyLocalSrvBtn")?.addEventListener("click", async () => {
+    try {
+      $("setupStatus").textContent = "⏳ 正在測試校內伺服器連線…";
+      const info = await AIEP_BACKEND.probeHealth($("hostLocalSrvInput")?.value || "");
+      AIEP_BACKEND.switchBackendAndReload("local", info.cleanUrl);
+    } catch (e) {
+      $("setupStatus").textContent = "校內伺服器連線失敗：" + (e?.message || e);
+    }
+  });
+  $("hostRegisterLocalBtn")?.addEventListener("click", async () => {
+    if (!AIEP_BACKEND.isLocal || typeof AIEP_BACKEND.registerTeacher !== "function") return;
+    try {
+      await AIEP_BACKEND.registerTeacher($("hostEmail").value.trim(), $("hostPass").value);
+    } catch (e) {
+      $("setupStatus").textContent = "註冊失敗：" + (e?.message || e);
+    }
+  });
+})();
+
 $("hostLoginBtn").onclick = async () => {
 try {
 await auth.signInWithEmailAndPassword($("hostEmail").value.trim(), $("hostPass").value);

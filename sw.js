@@ -1,6 +1,6 @@
-// AiEP Platform v165 Smart Split-Strategy Service Worker
-const SHELL_CACHE = "aiep-shell-v165";
-const STATIC_LIB_CACHE = "aiep-libs-v165";
+// AiEP Platform v166 Smart Split-Strategy Service Worker
+const SHELL_CACHE = "aiep-shell-v166";
+const STATIC_LIB_CACHE = "aiep-libs-v166";
 
 const SHELL_FILES = [
   "./",
@@ -68,6 +68,7 @@ self.addEventListener("fetch", event => {
   let url;
   try { url = new URL(req.url); } catch { return; }
   if (url.protocol !== "http:" && url.protocol !== "https:") return;
+  if (url.pathname.startsWith("/api/") || url.pathname === "/ws") return;
 
   if (BYPASS_HOST_PATTERNS.some(h => url.hostname === h || url.hostname.endsWith("." + h))) {
     return;
