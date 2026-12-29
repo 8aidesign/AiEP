@@ -1,6 +1,6 @@
-// AiEP Platform v167 Smart Split-Strategy Service Worker
-const SHELL_CACHE = "aiep-shell-v167";
-const STATIC_LIB_CACHE = "aiep-libs-v167";
+// AiEP Platform v168 Smart Split-Strategy Service Worker
+const SHELL_CACHE = "aiep-shell-v168";
+const STATIC_LIB_CACHE = "aiep-libs-v168";
 
 const SHELL_FILES = [
   "./",
@@ -27,10 +27,6 @@ const IMMUTABLE_CDN_HOSTS = new Set([
 const BYPASS_HOST_PATTERNS = [
   "generativelanguage.googleapis.com",
   "www.googleapis.com",
-  "oauth2.googleapis.com",
-  "accounts.google.com",
-  "drive.google.com",
-  "lh3.googleusercontent.com",
   "youtube.com",
   "ytimg.com",
   "wikipedia.org",
