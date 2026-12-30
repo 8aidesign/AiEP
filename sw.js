@@ -1,6 +1,6 @@
-// AiEP Platform v173 Smart Split-Strategy Service Worker
-const SHELL_CACHE = "aiep-shell-v173";
-const STATIC_LIB_CACHE = "aiep-libs-v173";
+// AiEP Platform v174 Smart Split-Strategy Service Worker
+const SHELL_CACHE = "aiep-shell-v174";
+const STATIC_LIB_CACHE = "aiep-libs-v174";
 
 const SHELL_FILES = [
   "./",
@@ -100,7 +100,12 @@ self.addEventListener("fetch", event => {
         const exact = await cache.match(req) || await cache.match(cleanUrl);
         if (exact) return exact;
         if (req.mode === "navigate") {
-          const fallback = await cache.match("./play.html") || await cache.match("./index.html");
+          const targetPage = /\/host\.html$/i.test(url.pathname)
+            ? "./host.html"
+            : /\/play\.html$/i.test(url.pathname)
+              ? "./play.html"
+              : "./index.html";
+          const fallback = await cache.match(targetPage) || await cache.match("./index.html") || await cache.match("./play.html");
           if (fallback) return fallback;
         }
         return Response.error();
