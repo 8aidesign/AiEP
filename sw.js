@@ -1,6 +1,6 @@
-// AiEP Platform v170 Smart Split-Strategy Service Worker
-const SHELL_CACHE = "aiep-shell-v170";
-const STATIC_LIB_CACHE = "aiep-libs-v170";
+// AiEP Platform v171 Smart Split-Strategy Service Worker
+const SHELL_CACHE = "aiep-shell-v171";
+const STATIC_LIB_CACHE = "aiep-libs-v171";
 
 const SHELL_FILES = [
   "./",
@@ -31,7 +31,9 @@ const BYPASS_HOST_PATTERNS = [
   "ytimg.com",
   "wikipedia.org",
   "wikimedia.org",
-  "openverse.org"
+  "openverse.org",
+  "api.github.com",
+  "raw.githubusercontent.com"
 ];
 
 self.addEventListener("install", event => {
@@ -61,7 +63,7 @@ self.addEventListener("fetch", event => {
   let url;
   try { url = new URL(req.url); } catch { return; }
   if (url.protocol !== "http:" && url.protocol !== "https:") return;
-  if (url.pathname.startsWith("/api/") || url.pathname === "/ws") return;
+  if (url.pathname.startsWith("/api/") || url.pathname === "/ws" || url.pathname.endsWith("/server-url.json")) return;
 
   if (BYPASS_HOST_PATTERNS.some(h => url.hostname === h || url.hostname.endsWith("." + h))) {
     return;
