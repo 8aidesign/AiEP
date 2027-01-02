@@ -10,20 +10,20 @@
 <meta property="og:site_name" content="AiEP平台">
 <meta property="og:title" content="AiEP平台">
 <meta property="og:description" content="AiEP平台">
-<meta property="og:image" content="https://8aidesign.github.io/AiEP/aiep-host-512.png?v=199">
+<meta property="og:image" content="https://8aidesign.github.io/AiEP/aiep-host-512.png?v=200">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="AiEP平台">
 <meta name="twitter:description" content="AiEP平台">
-<meta name="twitter:image" content="https://8aidesign.github.io/AiEP/aiep-host-512.png?v=199">
+<meta name="twitter:image" content="https://8aidesign.github.io/AiEP/aiep-host-512.png?v=200">
 <meta name="theme-color" content="#1e3a8a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="AiEP主持台">
-<link rel="manifest" href="./manifest.json?v=199">
+<link rel="manifest" href="./manifest.json?v=200">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20512%20512%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27aiepG%27%20x1%3D%270%25%27%20y1%3D%270%25%27%20x2%3D%27100%25%27%20y2%3D%27100%25%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23049b91%27%2F%3E%3Cstop%20offset%3D%2750%25%27%20stop-color%3D%27%231193b8%27%2F%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23208ae5%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%2716%27%20y%3D%2716%27%20width%3D%27480%27%20height%3D%27480%27%20rx%3D%27118%27%20fill%3D%27url%28%23aiepG%29%27%2F%3E%3Crect%20x%3D%2745%27%20y%3D%2745%27%20width%3D%27422%27%20height%3D%27422%27%20rx%3D%2794%27%20fill%3D%27%23ffffff%27%2F%3E%3Crect%20x%3D%2772%27%20y%3D%2772%27%20width%3D%27368%27%20height%3D%27368%27%20rx%3D%2774%27%20fill%3D%27url%28%23aiepG%29%27%2F%3E%3Cpath%20fill%3D%27%23ffffff%27%20fill-rule%3D%27evenodd%27%20d%3D%27M98%20316%20L138%20196%20H168%20L208%20316%20H181%20L173%20289%20H133%20L125%20316%20Z%20M140%20268%20H166%20L153%20224%20Z%27%2F%3E%3Crect%20x%3D%27222%27%20y%3D%27228%27%20width%3D%2722%27%20height%3D%2788%27%20rx%3D%273%27%20fill%3D%27%23ffffff%27%2F%3E%3Cpath%20fill%3D%27%23ffffff%27%20d%3D%27M266%20196%20H338%20V218%20H290%20V245%20H331%20V266%20H290%20V294%20H340%20V316%20H266%20Z%27%2F%3E%3Cpath%20fill%3D%27%23ffffff%27%20fill-rule%3D%27evenodd%27%20d%3D%27M356%20196%20H394%20A39%2039%200%200%201%20394%20274%20H380%20V316%20H356%20Z%20M380%20218%20V252%20H393%20A17%2017%200%200%200%20393%20218%20Z%27%2F%3E%3Ccircle%20cx%3D%27233%27%20cy%3D%27198%27%20r%3D%2721%27%20fill%3D%27%23ff1a24%27%2F%3E%3C%2Fsvg%3E">
-<link rel="icon" type="image/png" sizes="192x192" href="./aiep-host-192.png?v=199">
-<link rel="apple-touch-icon" sizes="180x180" href="./aiep-host-180.png?v=199">
+<link rel="icon" type="image/png" sizes="192x192" href="./aiep-host-192.png?v=200">
+<link rel="apple-touch-icon" sizes="180x180" href="./aiep-host-180.png?v=200">
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
@@ -298,12 +298,14 @@
 <button type="button" class="hDrawToolBtn" data-tool="circle">◯ 圓形</button>
 <button type="button" class="hDrawToolBtn" data-tool="tri">△ 三角形</button>
 <button type="button" class="hDrawToolBtn" data-tool="fill" title="點擊區塊填色（線條未完全封閉亦可自動補縫填色）">🪣 填色</button>
-<button type="button" class="hDrawToolBtn" data-tool="eraser">🧽 橡皮擦</button>
+<button type="button" class="hDrawToolBtn" data-tool="eraser" title="可擦除手繪筆跡與 Ctrl+V 貼上的圖片局部圖案">🧽 橡皮擦</button>
+<button id="hDrawPasteImgBtn" type="button" class="hDrawToolBtn" style="background:#eef2ff;color:#1e3a8a;border:1.5px solid #a5b4fc" title="將剪貼簿圖片貼入畫布（可直接按鍵盤 Ctrl+V），貼上後可用橡皮擦擦掉局部圖案">📋 貼圖</button>
 </div>
 <div id="hDrawSizeGroup" style="display:flex;gap:4px;align-items:center;flex-wrap:wrap">
 <button type="button" class="hDrawToolBtn" data-size="4">細</button>
 <button type="button" class="hDrawToolBtn active" data-size="8">中</button>
 <button type="button" class="hDrawToolBtn" data-size="14">粗</button>
+<button type="button" class="hDrawToolBtn" data-size="22" title="特粗畫筆／大範圍橡皮擦">特粗</button>
 <button id="hDrawUndoBtn" type="button" class="hDrawToolBtn" disabled title="退回上一筆（Ctrl+Z）">↶ 退一筆</button>
 <button id="hDrawRedoBtn" type="button" class="hDrawToolBtn" disabled title="重做剛才退回的筆畫（Ctrl+Y）">↷ 重做</button>
 <button id="hDrawClearBtn" type="button" class="hDrawToolBtn" style="color:#dc2626;border-color:#fca5a5" title="清除手繪筆跡（連點兩下確認防誤刪）">🗑️ 清空</button>
@@ -767,7 +769,7 @@
 })();
 
 
-// ================= AiEP v199 Pure School-Server Backend (Auto-Sync Tunnel URL from GitHub, Zero External Cloud DB) =================
+// ================= AiEP v200 Pure School-Server Backend (Auto-Sync Tunnel URL from GitHub, Zero External Cloud DB) =================
 // ★ 若您已綁定永久固定網域（選用），亦可填入下方雙引號中；若使用免費 trycloudflare.com 並設定 setup-github-sync.bat，系統會自動從 server-url.json 取得最新通道網址！
 const DEFAULT_SCHOOL_SERVER_URL = "";
 
@@ -2380,7 +2382,7 @@ const stepsHtml = isIOS
 : `1️⃣ 點擊 Chrome／Edge 網址列右側的 <b>「安裝圖示（🖥️↓）」</b>，或點右上角 <b>「⋮ ➔ 投放、儲存及分享 ➔ 安裝 AiEP 智慧特教平台」</b> 即可安裝至桌面！（若已安裝舊版，可先移除後重新整理頁面再點此按鈕一鍵安裝）`;
 dlg.innerHTML = `<div style="background:#fff;color:#1e293b;max-width:420px;width:100%;border-radius:20px;padding:20px 22px;box-shadow:0 20px 50px rgba(15,23,42,.28);text-align:left;font-family:inherit;border:1.5px solid #e2e8f0">
 <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;padding-bottom:10px;border-bottom:1.5px solid #f1f5f9">
-<img src="./aiep-host-180.png?v=199" alt="AiEP 平台新圖示" width="48" height="48" style="width:48px;height:48px;border-radius:12px;border:1px solid #cbd5e1;flex-shrink:0;background:#f8fafc">
+<img src="./aiep-host-180.png?v=200" alt="AiEP 平台新圖示" width="48" height="48" style="width:48px;height:48px;border-radius:12px;border:1px solid #cbd5e1;flex-shrink:0;background:#f8fafc">
 <div>
 <div style="font-size:17px;font-weight:900;color:#1e3a8a;line-height:1.3">📲 安裝「AiEP 智慧特教平台」桌面圖示</div>
 <div style="font-size:12px;font-weight:800;color:#64748b;margin-top:2px">AiEP 智慧特教評量平台</div>
@@ -2419,7 +2421,7 @@ syncPwaInstallButtonVisibility();
 });
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
 window.addEventListener("load", () => {
-navigator.serviceWorker.register("./sw.js?v=199", { scope: "./", updateViaCache: "none" })
+navigator.serviceWorker.register("./sw.js?v=200", { scope: "./", updateViaCache: "none" })
 .then(reg => { reg.update().catch(() => {}); })
 .catch(() => {});
 syncPwaInstallButtonVisibility();
@@ -14106,7 +14108,7 @@ return /^rgba\(/i.test(String(colorStr || "").trim());
 }
 
 function resolveEffectiveStrokeWidth(toolName, baseSize, colorStr) {
-if (toolName === "eraser") return Math.max(22, baseSize * 2.2);
+if (toolName === "eraser") return baseSize <= 4 ? 14 : baseSize <= 8 ? 26 : baseSize <= 14 ? 44 : 68;
 if (isHighlighterRgbaColor(colorStr)) {
 return toolName === "pen"
 ? Math.max(12, Math.round(baseSize * 2.35))
@@ -14187,7 +14189,7 @@ const seedR = seedInkA > 32 ? inkRgba[seedIdx * 4] : (bgRgba ? bgRgba[seedIdx * 
 const seedG = seedInkA > 32 ? inkRgba[seedIdx * 4 + 1] : (bgRgba ? bgRgba[seedIdx * 4 + 1] : 0);
 const seedB = seedInkA > 32 ? inkRgba[seedIdx * 4 + 2] : (bgRgba ? bgRgba[seedIdx * 4 + 2] : 0);
 const seedA = seedInkA > 32 ? seedInkA : (bgRgba ? bgRgba[seedIdx * 4 + 3] : 0);
-const seedIsOpaqueNonWhite = seedInkA > 64 || Boolean(bgRgba && (seedR < 232 || seedG < 232 || seedB < 232));
+const seedIsOpaqueNonWhite = (seedInkA > 64 && (seedR < 232 || seedG < 232 || seedB < 232)) || Boolean(bgRgba && (seedR < 232 || seedG < 232 || seedB < 232));
 
 // 情況一：直接點擊在已填色或既有色塊上 -> 1:1 全解析度無鋸齒換色（含邊界抗鋸齒平滑過渡）
 if (seedIsOpaqueNonWhite) {
@@ -14260,7 +14262,8 @@ const wall = new Uint8Array(total);
 let inkWallCnt = 0;
 for (let i = 0; i < total; i++) {
 const ia = inkRgba[i * 4 + 3];
-if (ia > 96) {
+const ir = inkRgba[i * 4], ig = inkRgba[i * 4 + 1], ib = inkRgba[i * 4 + 2];
+if (ia > 96 && (ir < 226 || ig < 226 || ib < 226)) {
 wall[i] = 1;
 inkWallCnt++;
 } else if (bgRgba) {
@@ -14514,12 +14517,55 @@ fCtx.putImageData(imgData, 0, 0);
 return fullC;
 }
 
+function buildHostFittedCanvas720FromBlob(fileOrBlob, pad = 8) {
+  if (!fileOrBlob) return Promise.resolve(null);
+  return new Promise(resolve => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const im = new Image();
+      im.onload = () => {
+        try {
+          const iw = im.naturalWidth || 720, ih = im.naturalHeight || 540;
+          const sc = Math.min((720 - pad * 2) / iw, (540 - pad * 2) / ih);
+          const dw = Math.max(1, Math.round(iw * sc)), dh = Math.max(1, Math.round(ih * sc));
+          const c = document.createElement("canvas");
+          c.width = 720; c.height = 540;
+          const ctx = c.getContext("2d");
+          ctx.clearRect(0, 0, 720, 540);
+          ctx.drawImage(im, Math.round((720 - dw) / 2), Math.round((540 - dh) / 2), dw, dh);
+          resolve(c);
+        } catch {
+          resolve(null);
+        }
+      };
+      im.onerror = () => resolve(null);
+      im.src = String(reader.result || "");
+    };
+    reader.onerror = () => resolve(null);
+    reader.readAsDataURL(fileOrBlob);
+  });
+}
+
+async function pasteImageBlobIntoHostLiveDrawCanvas(fileOrBlob) {
+  const imgCanvas = await buildHostFittedCanvas720FromBlob(fileOrBlob, 8);
+  if (!imgCanvas) return false;
+  hDrawItems.push({ tool: "image", imgCanvas });
+  hDrawRedoItems = [];
+  disarmHDrawClearConfirm();
+  syncHDrawHistoryButtonsUI();
+  redrawHostLiveDrawCanvas(false);
+  if ($("hostLiveDrawStatus")) {
+    $("hostLiveDrawStatus").textContent = "📋 已貼上圖片至畫布！可用「🧽 橡皮擦」擦掉局部圖案，再按「📤 送出圖形當本題題目」同步給全班！";
+  }
+  return true;
+}
+
 function drawSingleHostShape(ctx, it) {
 if (!it) return;
-if (it.tool === "fill" && it.fillCanvas) {
+if ((it.tool === "fill" && it.fillCanvas) || (it.tool === "image" && it.imgCanvas)) {
 ctx.save();
 ctx.globalCompositeOperation = "source-over";
-ctx.drawImage(it.fillCanvas, 0, 0, 720, 540);
+ctx.drawImage(it.fillCanvas || it.imgCanvas, 0, 0, 720, 540);
 ctx.restore();
 return;
 }
@@ -14566,30 +14612,29 @@ const c = $("hostLiveDrawCanvas");
 if (!c) return "";
 const inkCtx = hDrawInkLayer.getContext("2d");
 inkCtx.clearRect(0, 0, 720, 540);
-const all = hDrawActiveItem ? [...hDrawItems, hDrawActiveItem] : hDrawItems;
-for (const it of all) drawSingleHostShape(inkCtx, it);
 const useBaseBg = Boolean(hDrawBaseBgVisible && hDrawBaseBgImg && hDrawBaseBgImg.naturalWidth > 0);
 const curQ = room?.questions?.[room?.currentIndex ?? 0];
 const curQm = parseQuestionModeFromObj(curQ, room);
 const wantFullBg = Boolean($("hDrawModeFullBgCheck")?.checked);
 const wantLightTrace = Boolean(!wantFullBg && ($("hDrawModeLightTraceCheck")?.checked || curQm.canvasDashed));
-const drawBaseOnto = (targetCtx, isExport) => {
-if (!useBaseBg) return;
+if (useBaseBg) {
 const iw = hDrawBaseBgImg.naturalWidth, ih = hDrawBaseBgImg.naturalHeight;
 const pad = 8;
 const sc = Math.min((720 - pad * 2) / iw, (540 - pad * 2) / ih);
 const dw = Math.round(iw * sc), dh = Math.round(ih * sc);
-targetCtx.save();
-if (!isExport && wantLightTrace) {
-targetCtx.globalAlpha = 0.32;
+inkCtx.save();
+inkCtx.globalCompositeOperation = "source-over";
+if (!exportJpeg && wantLightTrace) {
+inkCtx.globalAlpha = 0.32;
 }
-targetCtx.drawImage(hDrawBaseBgImg, Math.round((720 - dw) / 2), Math.round((540 - dh) / 2), dw, dh);
-targetCtx.restore();
-};
+inkCtx.drawImage(hDrawBaseBgImg, Math.round((720 - dw) / 2), Math.round((540 - dh) / 2), dw, dh);
+inkCtx.restore();
+}
+const all = hDrawActiveItem ? [...hDrawItems, hDrawActiveItem] : hDrawItems;
+for (const it of all) drawSingleHostShape(inkCtx, it);
 if (!exportJpeg) {
 const ctx = c.getContext("2d");
 ctx.clearRect(0, 0, 720, 540);
-drawBaseOnto(ctx, false);
 ctx.drawImage(hDrawInkLayer, 0, 0);
 return "";
 }
@@ -14598,7 +14643,6 @@ out.width = 720; out.height = 540;
 const oCtx = out.getContext("2d");
 oCtx.fillStyle = "#ffffff";
 oCtx.fillRect(0, 0, 720, 540);
-drawBaseOnto(oCtx, true);
 oCtx.drawImage(hDrawInkLayer, 0, 0);
 let jpeg = out.toDataURL("image/jpeg", 0.84);
 if (jpeg.length > 125000) jpeg = out.toDataURL("image/jpeg", 0.72);
@@ -14621,7 +14665,7 @@ const btn = $("hostSendLiveDrawBtn");
 if (btn) { btn.disabled = true; btn.textContent = "⏳ 正在同步題目圖至全班…"; }
 try {
 const origMedia = ensureHostQuestionOriginalMediaCaptured(qIdx, curQ);
-const keepOrigDriveOnly = Boolean(!hasTeacherInk && hasBaseBgToSend && origMedia?.driveId);
+const keepOrigDriveOnly = Boolean(!hDrawItems.length && hasBaseBgToSend && origMedia?.driveId);
 const jpegUrl = keepOrigDriveOnly ? "" : redrawHostLiveDrawCanvas(true);
 const baseQMode = parseQuestionModeFromObj(curQ, room);
 const wantFullBg = Boolean($("hDrawModeFullBgCheck")?.checked);
@@ -14766,8 +14810,39 @@ redrawHostLiveDrawCanvas(false);
 };
 $("hDrawUndoBtn").onclick = performHDrawUndo;
 $("hDrawRedoBtn").onclick = performHDrawRedo;
+$("hDrawPasteImgBtn")?.addEventListener("click", async () => {
+if (navigator.clipboard && typeof navigator.clipboard.read === "function") {
+  try {
+    const clipItems = await navigator.clipboard.read();
+    for (const ci of clipItems) {
+      const imgType = (ci.types || []).find(tp => tp.startsWith("image/"));
+      if (imgType) {
+        const blob = await ci.getType(imgType);
+        if (blob) {
+          await pasteImageBlobIntoHostLiveDrawCanvas(blob);
+          return;
+        }
+      }
+    }
+    if ($("hostLiveDrawStatus")) $("hostLiveDrawStatus").textContent = "⚠️ 剪貼簿內目前沒有圖片！請先複製圖片或截圖後，直接按鍵盤 Ctrl + V 貼入畫布。";
+    return;
+  } catch {}
+}
+if ($("hostLiveDrawStatus")) $("hostLiveDrawStatus").textContent = "💡 請直接按鍵盤 Ctrl + V（Mac 按 Cmd + V）即可將剪貼簿圖片貼入畫布！";
+});
+document.addEventListener("paste", async ev => {
+if (!hostLiveDrawOpen || $("hostLiveDrawBox")?.classList.contains("hidden")) return;
+const seatModal = document.getElementById("aiepLocalSeatPhotoModal");
+if (seatModal && !seatModal.classList.contains("hidden")) return;
+const items = [...(ev.clipboardData?.items || [])];
+const imgItem = items.find(it => it.kind === "file" && it.type && it.type.startsWith("image/"));
+const imgFile = imgItem?.getAsFile() || [...(ev.clipboardData?.files || [])].find(f => f.type && f.type.startsWith("image/"));
+if (!imgFile) return;
+ev.preventDefault();
+await pasteImageBlobIntoHostLiveDrawCanvas(imgFile);
+});
 $("hDrawClearBtn").onclick = () => {
-if (!hDrawItems.length) return;
+if (!hDrawItems.length && !hDrawBaseBgVisible) return;
 const btn = $("hDrawClearBtn");
 if (btn.dataset.armed !== "1") {
 btn.dataset.armed = "1";
